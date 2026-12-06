@@ -1,0 +1,6 @@
+$ python3 anc/verify.py
+[PASS] 1. Exact integer cyclic invariance of face Shoelace form verified.
+[PASS] 2. Weyl clock-and-shift trace, multiplication, and completeness verified.
+[PASS] 3. Character expectation N^((V-E+F)-2c) verified across g = 0, 1, 2 and disconnected maps.
+[PASS] 4. Verified 3565 pairs of simple dual cycles: all A_tot == 0 mod 3.
+ALL CHECKS PASSED.

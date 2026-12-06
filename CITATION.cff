@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Weyl–Heisenberg clock-and-shift holonomy, modular Shoelace forms, and a non-homological proof of Euler's polyhedron formula"
+version: "1.0.0"
+repository-code: "https://github.com/tommac/weyl-heisenberg-euler"
+license: CC-BY-4.0
+authors:
+  - family-names: "Maciejewski"
+    given-names: "Tom"
+    orcid: "https://orcid.org/0009-0004-5702-5302"
+doi: "10.5281/zenodo.24907598"
+keywords:
+  - "Euler's polyhedron formula"
+  - "combinatorial map"
+  - "ribbon graph"
+  - "Weyl–Heisenberg matrices"
+  - "modular Shoelace form"
+  - "surface genus"
+  - "symplectic rank"
+preferred-citation:
+  type: generic
+  title: "Weyl–Heisenberg clock-and-shift holonomy, modular Shoelace forms, and a non-homological proof of Euler's polyhedron formula"
+  authors:
+    - family-names: "Maciejewski"
+      given-names: "Tom"
+      orcid: "https://orcid.org/0009-0004-5702-5302"
+  year: 2026
+  notes: "Preprint"
+  doi: "10.5281/zenodo.24907598"

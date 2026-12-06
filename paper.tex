@@ -1,0 +1,792 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Atot}{A_{\mathrm{tot}}}
+\newcommand{\Fcirc}{\mathcal{F}}
+
+\title[Weyl--Heisenberg holonomy and Euler's polyhedron formula]{Weyl--Heisenberg clock-and-shift holonomy, modular Shoelace forms, and a non-homological proof of Euler's polyhedron formula}
+\author{Tom Maciejewski}
+\address{Independent researcher, New Jersey, USA}
+\email{tommaciejewski4@gmail.com}
+\subjclass[2020]{05C10, 52B05, 81R05, 57M15}
+\keywords{Euler's polyhedron formula, combinatorial map, ribbon graph, Weyl--Heisenberg
+matrices, modular Shoelace form, surface genus, symplectic rank}
+
+\begin{document}
+
+\begin{abstract}
+We establish an exact non-abelian operator-trace identity valid for every finite combinatorial
+map (ribbon graph) $M = (D; \sigma, \alpha, \varphi = \sigma\alpha)$ with $V$ vertices, $E$
+edges, $F$ faces, and $c$ connected components, and for every odd integer $N \ge 3$. Equipping
+each pair of dual $\mathbb{Z}_N$-circulations $(a, b)$ on $M$ with its global modular Shoelace
+pairing $A_{\mathrm{tot}}(a, b) := 2^{-1}\sum_{f \in F}\sum_{1 \le r < s \le |f|}
+(\tilde{a}_{f,r}\tilde{b}_{f,s} - \tilde{b}_{f,r}\tilde{a}_{f,s}) \in \mathbb{Z}_N$, we prove
+by elementary $N \times N$ Weyl clock-and-shift matrix contractions---using no chain-complex
+rank-nullity, no spanning trees, no edge deletion-contraction induction, no group character
+theory, and no metric angles or height functions---that the uniform character expectation over
+dual circulation pairs satisfies
+\[
+  \mathbb{E}_{(a, b)}[\omega_N^{\,A_{\mathrm{tot}}(a, b)}]
+  = N^{(V - E + F) - 2c}, \qquad \omega_N := e^{2\pi i / N}.
+\]
+Three consequences follow immediately. First, by the unit-circle triangle inequality, every
+connected combinatorial map ($c = 1$) obeys Ree's inequality $V - E + F \le 2$. Second, for
+every odd prime $p$, the genus defect $2 - (V - E + F) = 2g$ equals the symplectic rank of
+$A_{\mathrm{tot}}$ over $\mathbb{F}_p$ and is therefore an even nonnegative integer. Third, on
+any connected planar map or convex polyhedron, decomposing dual $\mathbb{Z}_3$-circulations
+into simple directed dual cycles and applying a half-sided midpoint telescoping identity across
+Jordan curves shows that $A_{\mathrm{tot}}(a, b) = 0$ in $\mathbb{Z}_3$ identically (even
+across shared edges and primal bridges), yielding $3^{(V - E + F) - 2} = 1$ and hence an
+elementary proof of Euler's polyhedron formula $V - E + F = 2$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Since Euler~\cite{Euler1758} announced the polyhedron relation $V - E + F = 2$ in 1758, the
+search for conceptually distinct proofs has served as a testing ground across geometry,
+combinatorics, and mathematical physics~\cite{AignerZiegler2018,Richeson2008}. Known proofs
+cluster into several classical paradigms: von Staudt's interdigitating primal and dual spanning
+trees~\cite{VonStaudt1847}; inductive edge deletion, contraction, ear decomposition, or
+shelling; Legendre's spherical trigonometry and Descartes's angular defect; Morse sweep-lines
+and vertex-edge-face charge transport; linear-programming duality and polyhedral valuations;
+and chain-complex rank-nullity over $\F_2$ or $\R$.
+
+In this paper we introduce an operator-algebraic mechanism that belongs to none of these
+families. Rather than contracting edges, choosing spanning trees, or computing dimensions of
+boundary and coboundary spaces, we probe a general combinatorial map
+$M = (D; \sigma, \alpha)$ with $N \times N$ non-commuting Weyl clock-and-shift
+unitaries~\cite{Weyl1927} for any odd integer $N \ge 3$ (with $N = 3$ already sufficient for
+Euler's formula). Around each face cycle $C_f = (d_1, \dots, d_k)$ of $\varphi := \sigma \circ
+\alpha$, multiplying Weyl matrices along a pair of dual $\Z_N$-circulations $(a, b)$ produces a
+central phase governed by the discrete modular \emph{Shoelace area form}
+\[
+  A_f(a, b) := 2^{-1} \sum_{1 \le r < s \le k}
+  \bigl(\tilde{a}_{d_r}\tilde{b}_{d_s} - \tilde{b}_{d_r}\tilde{a}_{d_s}\bigr) \in \Z_N,
+\]
+where $2^{-1} := \frac{1}{2}(N + 1) \in \Z_N$ is the multiplicative inverse of $2$ modulo $N$.
+Summing $A_f(a, b)$ over all faces $f \in F$ defines an alternating $\Z_N$-bilinear form
+$\Atot(a, b) := \sum_{f \in F} A_f(a, b)$ on the space $\Fcirc_{\Z_N}(M)$ of dual
+$\Z_N$-circulations. Our main theorem evaluates the exponential sum of $\Atot$ in closed form
+for \emph{every} finite combinatorial map and deduces both the surface genus law and Euler's
+polyhedron formula as immediate corollaries.
+
+\begin{theorem}[Weyl--Heisenberg Euler--genus identity and Euler's formula]\label{thm:main}
+Let $M = (D; \sigma, \alpha)$ be any finite combinatorial map with $V$ vertices, $E$ edges, $F$
+faces, and $c$ connected components, and let $N \ge 3$ be any odd integer with
+$\omega_N := e^{2\pi i / N}$ and $2^{-1} := \frac{1}{2}(N + 1) \in \Z_N$.
+\begin{enumerate}
+\item \emph{Canonical alternating pairing.} For each face $f \in F$, $A_f(a, b)$ is independent
+of the starting dart in the cycle $C_f$ whenever $(a, b) \in \Fcirc_{\Z_N}(M) \times
+\Fcirc_{\Z_N}(M)$, and $\Atot: \Fcirc_{\Z_N}(M) \times \Fcirc_{\Z_N}(M) \to \Z_N$ is
+$\Z_N$-bilinear and alternating ($\Atot(a, a) = 0$).
+\item \emph{Exact Weyl--Heisenberg expectation.} The space of dual $\Z_N$-circulations has
+cardinality $|\Fcirc_{\Z_N}(M)| = N^{E - F + c}$, and
+\begin{equation}\label{eq:weyl_expect}
+  \frac{1}{|\Fcirc_{\Z_N}(M)|^2}
+  \sum_{(a, b) \in \Fcirc_{\Z_N}(M) \times \Fcirc_{\Z_N}(M)}
+  \omega_N^{\,\Atot(a, b)}
+  = N^{(V - E + F) - 2c}.
+\end{equation}
+\item \emph{Ree's inequality and symplectic genus formula.} For every connected combinatorial
+map ($c = 1$), one has $V - E + F \le 2$. Moreover, for every odd prime $p$, the deficiency
+$2 - (V - E + F)$ equals the symplectic rank $\rk_{\F_p}(\Atot) \in 2\Z_{\ge 0}$ over $\F_p$,
+and is therefore an even nonnegative integer $2g$ independent of $p$.
+\item \emph{Euler's polyhedron formula.} If $M$ is a connected planar map (or the boundary
+complex of a convex polyhedron in $\R^3$), then $\Atot(a, b) = 0$ in $\Z_3$ for all
+$(a, b) \in \Fcirc_{\Z_3}(M) \times \Fcirc_{\Z_3}(M)$. Evaluating~\eqref{eq:weyl_expect} at
+$N = 3$ and $c = 1$ gives $3^{(V - E + F) - 2} = 1$, and hence $V - E + F = 2$.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Relation to earlier work and non-circularity}
+It is instructive to compare Theorem~\ref{thm:main} with classical character sums on surfaces
+and ribbon-graph invariants:
+\begin{itemize}
+\item \emph{Frobenius--Mednykh character formulas and 2D lattice Yang--Mills theory.}
+Frobenius~\cite{Frobenius1896}, Mednykh~\cite{Mednykh1978}, Migdal~\cite{Migdal1975}, and
+Witten~\cite{Witten1991} evaluate $\sum_{\rho} (\dim \rho)^{\chi(\Sigma_g)}$ to count
+homomorphisms from the surface group $\pi_1(\Sigma_g) = \langle a_1, b_1, \dots, a_g, b_g \mid
+\prod_{r=1}^g [a_r, b_r] = 1\rangle$ into a finite or compact group. Those derivations
+\emph{assume} Euler's formula $\chi(\Sigma_g) = V - E + F = 2 - 2g$ in advance, reducing a
+cellular decomposition to a single $4g$-gon by contracting a spanning tree and merging faces.
+Theorem~\ref{thm:main} reverses the logical direction completely: we work directly on an
+arbitrary unreduced dart triple $(D; \sigma, \alpha)$ with no spanning-tree contraction, no
+face merging, and no group character theory, and then prove $\Atot \equiv 0 \pmod 3$ on $S^2$
+by an elementary midpoint telescoping identity to \emph{deduce} $V - E + F = 2$.
+\item \emph{Permutation genus and ribbon polynomials.} Jacques~\cite{Jacques1968} and
+Ree~\cite{Ree1971} proved the permutation inequality $c(\sigma) + c(\alpha) + c(\sigma\alpha)
+\le |D| + 2c$ by inductive transposition factoring (edge deletion-contraction in disguise).
+Bollob\'as and Riordan~\cite{BollobasRiordan2001} defined ribbon-graph polynomials via deletion-contraction
+recurrences, Baker and Norine~\cite{BakerNorine2007} developed graph Riemann--Roch theory around
+the planar-blind cyclomatic number $E - V + 1$, and C.~Blanchet~\cite{Blanchet2023} studied
+homological Heisenberg representations on thickened surfaces assuming classical algebraic
+topology. None of these derives the finite expectation law~\eqref{eq:weyl_expect} or uses
+modular Shoelace telescoping to prove Euler's formula.
+\end{itemize}
+
+\begin{remark}[Why Theorem~\ref{thm:main} is genuinely non-homological]\label{rem:nonhom}
+Examine the space $\Fcirc_{\Z_N}(M)$ of dual $\Z_N$-circulations: its definition
+mentions only edges $E$ and faces $F$, making \emph{no reference whatsoever to the primal
+vertices $V$}. Its cardinality $|\Fcirc_{\Z_N}(M)| = N^{E - F + c}$ is obtained in
+Section~\ref{sec:trace} by contracting commuting diagonal clock matrices $D(a_e)$, with no
+appeal to linear-algebraic rank-nullity. How does the factor $N^V$ in~\eqref{eq:weyl_expect}
+arise? In Section~\ref{sec:trace}, replacing commuting clock matrices by non-commuting Weyl
+clock-and-shift operators $W(a_e, b_e)$ twists the edge contraction from the face-edge
+incidence relation $m(\varphi^{-1}(d)) = m(d) = m(\alpha(d))$ (which counts components $c$) to
+the shifted relation $m(\varphi^{-1}(d)) = m(\alpha(d))$, which via $\varphi = \sigma\alpha$
+becomes $n(\sigma^{-1}(d)) = n(d)$ and counts the $V$ vertex cycles of $\sigma$. And in the
+planar proof (Section~\ref{sec:planar}), we never introduce primal vertex potentials or
+coboundaries $d_0(\Z_3^V)$ (which would secretly invoke planar $H^1 = 0$); instead, we peel
+dual circulations into directed dual cycles by minimum-degree walking and telescope $\Atot$
+directly via Jordan separation.
+\end{remark}
+
+\section{Combinatorial maps, dual circulations, and Shoelace forms}\label{sec:defs}
+
+Following Edmonds and Jacques~\cite{Jacques1968}, a \emph{finite combinatorial map} is a triple
+$M = (D; \sigma, \alpha)$ consisting of:
+\begin{itemize}
+\item a finite nonempty set $D$ of \emph{darts} (or half-edges) of even cardinality $|D| = 2E$;
+\item a fixed-point-free involution $\alpha: D \to D$ ($\alpha^2 = \mathrm{id}_D$,
+$\alpha(d) \neq d$ for all $d \in D$), whose $E$ two-element orbits $e = \{d, \alpha(d)\}$ are
+the \emph{edges} of $M$ (denote this set by $E(M)$, or simply $E$);
+\item a permutation $\sigma: D \to D$, whose disjoint cycles are the \emph{vertices} of $M$, of
+count $V := c(\sigma)$.
+\end{itemize}
+The composition $\varphi := \sigma \circ \alpha : D \to D$ is the \emph{face permutation}; its
+disjoint cycles $C_f = (d_1, d_2, \dots, d_k)$ ($d_{r+1} = \varphi(d_r)$, indices modulo $k$)
+are the \emph{faces} of $M$, of count $F := c(\varphi)$. The \emph{connected components} of $M$
+are the orbits of the subgroup $\langle \sigma, \alpha \rangle \le S_D$ acting on $D$; we write
+$c \ge 1$ for the number of connected components ($c = 1$ when $M$ is connected). Note that
+self-loops, multiple parallel edges, bridges, and vertices or faces of degree $1$ are all
+permitted without restriction.
+
+Let $N \ge 3$ be an odd integer, so that $2$ is invertible in the ring $\Z_N := \Z / N\Z$ with
+inverse $2^{-1} := \frac{1}{2}(N + 1) \in \Z_N$. Fix once and for all one reference dart
+$d_e \in e$ for each edge $e = \{d_e, \alpha(d_e)\} \in E$. Given any edge vector $a = (a_e)_{e \in E} \in \Z_N^E$, define the antisymmetric dart function
+$\tilde{a}: D \to \Z_N$ by $\tilde{a}_{d_e} := a_e$ and $\tilde{a}_{\alpha(d_e)} := -a_e$ for
+each $e \in E$, so that $\tilde{a}_{\alpha(d)} = -\tilde{a}_d$ for every dart $d \in D$.
+
+\begin{definition}[Dual $\Z_N$-circulations and modular Shoelace form]\label{def:shoelace}
+Let $M = (D; \sigma, \alpha)$ be a finite combinatorial map and $N \ge 3$ an odd integer.
+\begin{enumerate}
+\item The $\Z_N$-module of \emph{dual $\Z_N$-circulations} on $M$ is
+\[
+  \Fcirc_{\Z_N}(M)
+  := \Bigl\{a \in \Z_N^E : \sum_{d \in C_f} \tilde{a}_d = 0 \text{ in } \Z_N
+     \text{ for every face } f \in F\Bigr\}.
+\]
+\item For each face $f \in F$ with cyclic dart order $C_f = (d_1, d_2, \dots, d_k)$
+($d_{r+1} = \varphi(d_r)$) and any pair $(a, b) \in \Fcirc_{\Z_N}(M) \times \Fcirc_{\Z_N}(M)$,
+the \emph{face Shoelace form} is
+\begin{equation}\label{eq:Af_def}
+  A_f(a, b)
+  := 2^{-1} \sum_{1 \le r < s \le k}
+     \bigl(\tilde{a}_{d_r}\tilde{b}_{d_s} - \tilde{b}_{d_r}\tilde{a}_{d_s}\bigr) \in \Z_N,
+\end{equation}
+and the \emph{global modular Shoelace form} is $\Atot(a, b) := \sum_{f \in F} A_f(a, b) \in \Z_N$.
+\end{enumerate}
+\end{definition}
+
+Geometrically, if $a, b$ were integer circulations around a closed planar polygon whose $r$-th
+oriented step is $(\tilde{a}_{d_r}, \tilde{b}_{d_r}) \in \Z^2$ starting from $(0, 0)$, the
+vertices would be $P_s = \sum_{r \le s}(\tilde{a}_{d_r}, \tilde{b}_{d_r})$ and the classical
+Surveyor's (Shoelace) signed area $\frac{1}{2}\sum_{s=1}^k (X_{s-1}\tilde{b}_{d_s} -
+Y_{s-1}\tilde{a}_{d_s})$ would reduce modulo $N$ (using $\sum_{r=1}^k \tilde{a}_{d_r} =
+\sum_{r=1}^k \tilde{b}_{d_r} = 0$) precisely to~\eqref{eq:Af_def}.
+
+\begin{lemma}[Proof of Theorem~\ref{thm:main}(1) and reference-dart invariance]\label{lem:cyclic}
+Let $M = (D; \sigma, \alpha)$ be a finite combinatorial map and $N \ge 3$ an odd integer.
+\begin{enumerate}
+\item For every $(a, b) \in \Fcirc_{\Z_N}(M) \times \Fcirc_{\Z_N}(M)$ and every face $f \in F$,
+$A_f(a, b)$ is independent of the choice of starting dart $d_1$ in $C_f$.
+\item $\Atot$ is $\Z_N$-bilinear and satisfies $\Atot(a, a) = 0$ and
+$\Atot(b, a) = -\Atot(a, b)$ for all $a, b \in \Fcirc_{\Z_N}(M)$.
+\item Reversing the chosen reference dart $d_e \leftrightarrow \alpha(d_e)$ on any subset of
+edges acts by a $\Z_N$-module automorphism of $\Fcirc_{\Z_N}(M)$ preserving $\Atot$ identically.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $C_f = (d_1, d_2, \dots, d_k)$ and rotate the starting dart by one step to
+$C_f' = (d_2, \dots, d_k, d_1)$. Comparing the double sum $\Sigma(C_f')$ in~\eqref{eq:Af_def}
+with $\Sigma(C_f)$, pairs $\{d_r, d_s\}$ with $2 \le r < s \le k$ appear in the same relative
+order in both sums, while pairs involving $d_1$ reverse order:
+\begin{align*}
+  \Sigma(C_f') - \Sigma(C_f)
+  &= \sum_{s=2}^k \bigl(\tilde{a}_{d_s}\tilde{b}_{d_1} - \tilde{b}_{d_s}\tilde{a}_{d_1}\bigr)
+     - \sum_{s=2}^k \bigl(\tilde{a}_{d_1}\tilde{b}_{d_s} - \tilde{b}_{d_1}\tilde{a}_{d_s}\bigr) \\
+  &= 2\Bigl(\tilde{b}_{d_1}\sum_{s=2}^k \tilde{a}_{d_s}
+            - \tilde{a}_{d_1}\sum_{s=2}^k \tilde{b}_{d_s}\Bigr).
+\end{align*}
+Because $a, b \in \Fcirc_{\Z_N}(M)$, we have $\sum_{s=2}^k \tilde{a}_{d_s} = -\tilde{a}_{d_1}$
+and $\sum_{s=2}^k \tilde{b}_{d_s} = -\tilde{b}_{d_1}$ in $\Z_N$. Substituting these gives
+$\Sigma(C_f') - \Sigma(C_f) = 2(-\tilde{b}_{d_1}\tilde{a}_{d_1} +
+\tilde{a}_{d_1}\tilde{b}_{d_1}) = 0$ in $\Z_N$. Iterating this one-step shift establishes
+invariance under all cyclic rotations of $C_f$.
+
+(2) Each map $a \mapsto \tilde{a}_{d_r}$ is $\Z_N$-linear, so~\eqref{eq:Af_def} is a
+$\Z_N$-bilinear form in $(a, b)$. Setting $b = a$ makes every summand
+$\tilde{a}_{d_r}\tilde{a}_{d_s} - \tilde{a}_{d_r}\tilde{a}_{d_s} = 0$, so $A_f(a, a) = 0$ and
+$\Atot(a, a) = 0$; swapping $a \leftrightarrow b$ negates every summand.
+
+(3) If the reference dart on an edge $e_0$ is changed from $d_{e_0}$ to $\alpha(d_{e_0})$, the
+involution $a_{e_0} \mapsto -a_{e_0}$ (fixing $a_e$ for $e \neq e_0$) leaves the dart values
+$\tilde{a}_d$ unchanged for every $d \in D$, and hence preserves both $\Fcirc_{\Z_N}(M)$ and
+each $A_f(a, b)$.
+\end{proof}
+
+\section{Weyl clock-and-shift contractions and the trace identity}\label{sec:trace}
+
+Let $\{|x\rangle\}_{x \in \Z_N}$ denote the standard orthonormal basis of $\C^N$ indexed by
+$\Z_N$, and put $\omega_N := e^{2\pi i / N}$. Recall Weyl's clock and shift matrices $Z, X \in
+U(N)$, defined by $Z|x\rangle := \omega_N^x |x\rangle$ and $X|x\rangle := |x + 1\rangle$, which
+obey $X Z = \omega_N Z X$~\cite{Weyl1927}. For odd $N \ge 3$ and any $(p, q) \in \Z_N^2$, we
+define the phase-symmetrized Weyl operator $W(p, q) := \omega_N^{2^{-1}pq} Z^q X^p$ on $\C^N$,
+whose action on $|x\rangle$ and $(y, x)$-matrix entry are
+\begin{equation}\label{eq:W_def}
+  W(p, q)|x\rangle = \omega_N^{\,q(x + 2^{-1}p)} |x + p\rangle, \qquad
+  W(p, q)_{y, x} = \delta_{y, x + p}\,\omega_N^{\,q(x + 2^{-1}p)},
+\end{equation}
+where $\delta_{u, v} \in \{0, 1\}$ denotes the Kronecker delta on $\Z_N$.
+
+\begin{lemma}[Weyl multiplication, face holonomy, trace filter, and edge completeness]\label{lem:weyl}
+Let $N \ge 3$ be an odd integer.
+\begin{enumerate}
+\item For all $(p_1, q_1), (p_2, q_2) \in \Z_N^2$,
+\begin{equation}\label{eq:W_mult}
+  W(p_1, q_1)\,W(p_2, q_2)
+  = \omega_N^{-2^{-1}(p_1 q_2 - q_1 p_2)}\,W(p_1 + p_2, q_1 + q_2).
+\end{equation}
+\item More generally, for any sequence $(p_1, q_1), \dots, (p_k, q_k) \in \Z_N^2$, define the
+sum $S_k := 2^{-1}\sum_{1 \le r < s \le k}(p_r q_s - q_r p_s)$ in $\Z_N$. Then
+\begin{equation}\label{eq:W_iter}
+  W(p_1, q_1) \cdots W(p_k, q_k)
+  = \omega_N^{-S_k}\,
+    W\Bigl(\sum_{r=1}^k p_r,\, \sum_{r=1}^k q_r\Bigr).
+\end{equation}
+\item For all $(p, q) \in \Z_N^2$, $\frac{1}{N}\tr W(p, q) = \delta_{p, 0}\,\delta_{q, 0}$.
+\item For all $x, y, u, v \in \Z_N$,
+\begin{equation}\label{eq:W_complete}
+  \sum_{p, q \in \Z_N} W(p, q)_{y, x}\,W(-p, -q)_{v, u}
+  = N\,\delta_{y, u}\,\delta_{v, x}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Applying $W(p_1, q_1)$ to $W(p_2, q_2)|x\rangle = \omega_N^{q_2(x + 2^{-1}p_2)}|x + p_2\rangle$
+via~\eqref{eq:W_def} gives
+\[
+  W(p_1, q_1)\,W(p_2, q_2)|x\rangle
+  = \omega_N^{\,q_1(x + p_2 + 2^{-1}p_1) + q_2(x + 2^{-1}p_2)} |x + p_1 + p_2\rangle.
+\]
+In the ring $\Z_N$, subtracting $(q_1 + q_2)\bigl(x + 2^{-1}(p_1 + p_2)\bigr)$ from the phase
+exponent leaves $q_1 p_2 - 2^{-1} q_1 p_2 - 2^{-1} q_2 p_1 = (1 - 2^{-1})q_1 p_2 - 2^{-1}p_1 q_2
+= -2^{-1}(p_1 q_2 - q_1 p_2)$, because $1 - 2^{-1} = 2^{-1}$ in $\Z_N$. This
+proves~\eqref{eq:W_mult}.
+
+(2) We induct on $k \ge 1$. The case $k = 1$ is tautological. Assuming~\eqref{eq:W_iter} for
+$k - 1$, multiplying on the right by $W(p_k, q_k)$ and applying~\eqref{eq:W_mult} to
+$W(\sum_{r=1}^{k-1} p_r, \sum_{r=1}^{k-1} q_r)\,W(p_k, q_k)$ adds
+$-2^{-1}\sum_{r=1}^{k-1}(p_r q_k - q_r p_k)$ to the phase exponent, yielding~\eqref{eq:W_iter}.
+
+(3) By~\eqref{eq:W_def}, $\tr W(p, q) = \sum_{x \in \Z_N} W(p, q)_{x, x}
+= \sum_{x \in \Z_N} \delta_{x, x+p}\,\omega_N^{q(x + 2^{-1}p)}$. If $p \neq 0$ in $\Z_N$, then
+$x \neq x + p$ for every $x$, so $\tr W(p, q) = 0$. If $p = 0$, the sum becomes the geometric
+series $\sum_{x \in \Z_N} \omega_N^{qx} = N\,\delta_{q, 0}$. Dividing by $N$ gives~(3).
+
+(4) Substituting~\eqref{eq:W_def} into the left-hand side of~\eqref{eq:W_complete} and summing
+first over $q \in \Z_N$ gives
+\begin{align*}
+  \sum_{p, q \in \Z_N} W(p, q)_{y, x}\,W(-p, -q)_{v, u}
+  &= \sum_{p \in \Z_N} \delta_{y, x + p}\,\delta_{v, u - p}
+     \sum_{q \in \Z_N} \omega_N^{\,q[(x + 2^{-1}p) - (u - 2^{-1}p)]} \\
+  &= \sum_{p \in \Z_N} \delta_{y, x + p}\,\delta_{v, u - p}
+     \sum_{q \in \Z_N} \omega_N^{\,q(x + p - u)} \\
+  &= N \sum_{p \in \Z_N} \delta_{y, x + p}\,\delta_{v, u - p}\,\delta_{x + p, u}.
+\end{align*}
+In the remaining sum over $p$, the factor $\delta_{y, x+p}$ vanishes unless $p = y - x$; at
+$p = y - x$, we have $x + p = y$ and $u - p = u - y + x$, so $\delta_{v, u - p}\,\delta_{x+p, u}
+= \delta_{v, u - y + x}\,\delta_{y, u} = \delta_{y, u}\,\delta_{v, x}$, proving~\eqref{eq:W_complete}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2) and~(3)]
+For each face $f \in F$, choose a starting dart $d_{f,1}$ in its cycle
+$C_f = (d_{f,1},\allowbreak \dots,\allowbreak d_{f,k_f})$, where $d_{f,r+1} = \varphi(d_{f,r})$
+modulo $k_f$, and form the unconstrained partition sum over all $N^{2E}$ pairs $(a, b)$ in
+$\Z_N^E \times \Z_N^E$:
+\begin{equation}\label{eq:Z_def}
+  Z_N(M) := \sum_{(a, b) \in \Z_N^E \times \Z_N^E} \prod_{f \in F}
+  \Bigl(\frac{1}{N}\tr\bigl(W(\tilde{a}_{d_{f,1}}, \tilde{b}_{d_{f,1}})
+  \cdots W(\tilde{a}_{d_{f,k_f}}, \tilde{b}_{d_{f,k_f}})\bigr)\Bigr).
+\end{equation}
+
+\emph{First evaluation of $Z_N(M)$ (face holonomy).} By Lemma~\ref{lem:weyl}(2) and~(3), for
+each face $f \in F$, writing $A_f(a, b)$ for the sum~\eqref{eq:Af_def} along
+$(d_{f,1}, \dots, d_{f,k_f})$, we have
+\begin{align*}
+  \frac{1}{N}\tr\Bigl(\prod_{r=1}^{k_f} W(\tilde{a}_{d_{f,r}}, \tilde{b}_{d_{f,r}})\Bigr)
+  &= \omega_N^{-A_f(a, b)}\,
+     \frac{1}{N}\tr W\Bigl(\sum_{r=1}^{k_f} \tilde{a}_{d_{f,r}},\,
+                           \sum_{r=1}^{k_f} \tilde{b}_{d_{f,r}}\Bigr) \\
+  &= \begin{cases}
+       \omega_N^{-A_f(a, b)} & \text{if } \sum_{d \in C_f} \tilde{a}_d = 0
+                               \text{ and } \sum_{d \in C_f} \tilde{b}_d = 0 \text{ in } \Z_N, \\
+       0 & \text{otherwise.}
+     \end{cases}
+\end{align*}
+Multiplying over all $f \in F$ restricts $(a, b)$ to the circulation space
+$\Fcirc_{\Z_N}(M) \times \Fcirc_{\Z_N}(M)$, where the phase factors combine into
+$\omega_N^{-\Atot(a, b)}$. Applying the bijection $b \mapsto -b$ on $\Fcirc_{\Z_N}(M)$ sends
+$-\Atot(a, b)$ to $+\Atot(a, b)$, yielding
+\begin{equation}\label{eq:Z_eval1}
+  Z_N(M) = \sum_{(a, b) \in \Fcirc_{\Z_N}(M) \times \Fcirc_{\Z_N}(M)} \omega_N^{\,\Atot(a, b)}.
+\end{equation}
+
+\emph{Second evaluation of $Z_N(M)$ (dart-index contraction).} Around each face cycle $C_f$ of
+$M$, expand the matrix trace in~\eqref{eq:Z_def} over basis indices $m(d) \in \Z_N$ assigned to
+the column slot of the matrix at dart $d$. Since the matrix at $d_{f,r}$ multiplies into the
+column slot of $d_{f,r-1} = \varphi^{-1}(d_{f,r})$, its row index is $m(\varphi^{-1}(d_{f,r}))$
+and its column index is $m(d_{f,r})$:
+\[
+  \tr\bigl(W(\tilde{a}_{d_{f,1}}, \tilde{b}_{d_{f,1}}) \cdots
+           W(\tilde{a}_{d_{f,k_f}}, \tilde{b}_{d_{f,k_f}})\bigr)
+  = \sum_{m|_{C_f} : C_f \to \Z_N} \prod_{d \in C_f}
+    W(\tilde{a}_d, \tilde{b}_d)_{m(\varphi^{-1}(d)),\,m(d)}.
+\]
+The dart set $D$ is partitioned both into face cycles $\{C_f\}_{f \in F}$ and into edge pairs
+$e = \{d_e, d_e'\}$ where $d_e' := \alpha(d_e)$, on which
+$(\tilde{a}_{d_e}, \tilde{b}_{d_e}) = (a_e, b_e)$ and
+$(\tilde{a}_{d_e'}, \tilde{b}_{d_e'}) = (-a_e, -b_e)$. Interchanging the finite sums
+in~\eqref{eq:Z_def} factors the $(a, b)$-sum across the $E$ edges:
+\[
+  Z_N(M) = N^{-F} \sum_{m : D \to \Z_N} \prod_{e \in E}
+  \Biggl(\sum_{a_e, b_e \in \Z_N}
+    W(a_e, b_e)_{m(\varphi^{-1}(d_e)),\,m(d_e)}\,
+    W(-a_e, -b_e)_{m(\varphi^{-1}(d_e')),\,m(d_e')}\Biggr).
+\]
+By Lemma~\ref{lem:weyl}(4), the inner sum for each edge $e = \{d_e, d_e'\}$ evaluates to
+$N\,\delta_{m(\varphi^{-1}(d_e)),\,m(d_e')}\allowbreak\cdot\allowbreak
+\delta_{m(\varphi^{-1}(d_e')),\,m(d_e)}$, which is
+$N\prod_{d \in e}\delta_{m(\varphi^{-1}(d)),\,m(\alpha(d))}$. Using
+$\varphi^{-1} = \alpha \circ \sigma^{-1}$ and re-indexing $m: D \to \Z_N$ by the bijection
+$n(d) := m(\alpha(d))$ so that $m(\varphi^{-1}(d)) = n(\sigma^{-1}(d))$, we obtain
+\[
+  Z_N(M)
+  = N^{E - F} \sum_{m : D \to \Z_N} \prod_{d \in D} \delta_{m(\varphi^{-1}(d)),\,m(\alpha(d))}
+  = N^{E - F} \sum_{n : D \to \Z_N} \prod_{d \in D} \delta_{n(\sigma^{-1}(d)),\,n(d)}.
+\]
+A function $n: D \to \Z_N$ satisfies $n(\sigma^{-1}(d)) = n(d)$ for all $d \in D$ if and only
+if $n$ is constant on each of the $V = c(\sigma)$ disjoint vertex cycles of $\sigma$. There are
+therefore $N^V$ contributing functions $n$, giving
+\begin{equation}\label{eq:Z_eval2}
+  Z_N(M) = N^{V + E - F}.
+\end{equation}
+
+\emph{Cardinality of $\Fcirc_{\Z_N}(M)$ by diagonal contraction.} To compute $|\Fcirc_{\Z_N}(M)|$
+by the identical contraction (without rank-nullity), consider the diagonal clock matrices
+$D(p) := W(0, p)$ ($p \in \Z_N$), with entries $D(p)_{y, x} = \delta_{y, x}\,\omega_N^{px}$, and
+form
+\[
+  Z_N^{\mathrm{diag}}(M)
+  := \sum_{a \in \Z_N^E} \prod_{f \in F}
+     \Bigl(\frac{1}{N}\tr\bigl(D(\tilde{a}_{d_{f,1}}) \cdots D(\tilde{a}_{d_{f,k_f}})\bigr)\Bigr).
+\]
+Since $D(p_1)D(p_2) = D(p_1 + p_2)$ commutes with zero phase and $\frac{1}{N}\tr D(p) =
+\delta_{p, 0}$, face evaluation gives $Z_N^{\mathrm{diag}}(M) = |\Fcirc_{\Z_N}(M)|$. On the
+other hand, edge contraction uses
+\[
+  \sum_{a_e \in \Z_N} D(a_e)_{y, x}\,D(-a_e)_{v, u}
+  = \delta_{y, x}\,\delta_{v, u} \sum_{a_e \in \Z_N} \omega_N^{a_e(x - u)}
+  = N\,\delta_{y, x}\,\delta_{v, u}\,\delta_{x, u},
+\]
+which forces $m: D \to \Z_N$ to satisfy both $m(\varphi^{-1}(d)) = m(d)$ and
+$m(\alpha(d)) = m(d)$ for every $d \in D$. Because $\sigma = \varphi \circ \alpha$, the subgroup
+$\langle \varphi, \alpha \rangle$ equals $\langle \sigma, \alpha \rangle$, so $m$ contributes
+$1$ if and only if $m$ is constant on each of the $c$ connected components of $M$. Hence
+$|\Fcirc_{\Z_N}(M)| = Z_N^{\mathrm{diag}}(M) = N^{-F} \cdot N^E \cdot N^c = N^{E - F + c}$, so
+$|\Fcirc_{\Z_N}(M) \times \Fcirc_{\Z_N}(M)| = N^{2(E - F + c)}$. Dividing~\eqref{eq:Z_eval1}
+and~\eqref{eq:Z_eval2} by $N^{2(E - F + c)}$ yields $N^{(V + E - F) - 2(E - F + c)} =
+N^{(V - E + F) - 2c}$, proving~\eqref{eq:weyl_expect}.
+
+\emph{Proof of~(3).} When $c = 1$, every summand $\omega_N^{\,\Atot(a, b)}$ in~\eqref{eq:weyl_expect}
+has modulus $1$, so the triangle inequality gives $N^{(V - E + F) - 2} \le 1$; since $N \ge 3 > 1$,
+this forces $(V - E + F) - 2 \le 0$, i.e.\ $V - E + F \le 2$.
+
+Now let $N = p$ be any odd prime, so $V_p := \Fcirc_{\F_p}(M)$ is a finite-dimensional vector
+space over the field $\F_p$ of dimension $d_p := E - F + 1$, and $\Atot: V_p \times V_p \to \F_p$
+is an alternating $\F_p$-bilinear form. We recall the elementary Darboux decomposition of
+$(V_p, \Atot)$ by induction on $\dim_{\F_p} V_p$: if $\Atot \equiv 0$, then $\rk_{\F_p}(\Atot) = 0$
+and $\mathbb{E}[\omega_p^{\Atot}] = 1 = p^0$; otherwise choose $e_1, f_1 \in V_p$ with
+$\Atot(e_1, f_1) \neq 0$, rescale $f_1$ so $\Atot(e_1, f_1) = 1$, and put $H_1 := \F_p e_1 \oplus
+\F_p f_1$. Every $v \in V_p$ decomposes uniquely as $v = \bigl(\Atot(v, f_1)e_1 -
+\Atot(v, e_1)f_1\bigr) + v_\perp$ with $v_\perp \in H_1^\perp := \{w \in V_p : \Atot(w, e_1) =
+\Atot(w, f_1) = 0\}$, so $V_p = H_1 \oplus H_1^\perp$ orthogonally. Iterating on $H_1^\perp$
+gives a basis in which $V_p = H_1 \oplus \cdots \oplus H_g \oplus \ker(\Atot)$ is an orthogonal
+direct sum of $g$ hyperbolic planes ($\rk_{\F_p}(\Atot) = 2g \in 2\Z_{\ge 0}$) and the radical
+$\ker(\Atot)$. On each hyperbolic plane $H_r \cong \F_p^2$, writing $a_r = u_1 e_r + u_2 f_r$
+and $b_r = v_1 e_r + v_2 f_r$ gives $\Atot(a_r, b_r) = u_1 v_2 - u_2 v_1$, whose average over
+$(u_1, u_2, v_1, v_2) \in \F_p^4$ factors into two copies of
+$\frac{1}{p^2}\sum_{u, v \in \F_p} \omega_p^{uv} = \frac{1}{p^2}(p + (p - 1)\cdot 0) = p^{-1}$:
+\[
+  \frac{1}{p^4} \sum_{u_1, u_2, v_1, v_2 \in \F_p} \omega_p^{\,u_1 v_2 - u_2 v_1}
+  = \Bigl(\frac{1}{p^2}\sum_{u_1, v_2 \in \F_p} \omega_p^{\,u_1 v_2}\Bigr)
+    \Bigl(\frac{1}{p^2}\sum_{u_2, v_1 \in \F_p} \omega_p^{-u_2 v_1}\Bigr)
+  = p^{-2}.
+\]
+On $\ker(\Atot)$, the average is $1$. Multiplying across $H_1 \oplus \cdots \oplus H_g \oplus
+\ker(\Atot)$ yields $\mathbb{E}[\omega_p^{\Atot}] = p^{-2g} = p^{-\rk_{\F_p}(\Atot)}$. Comparing
+with $p^{(V - E + F) - 2}$ from~\eqref{eq:weyl_expect} proves
+$2 - (V - E + F) = \rk_{\F_p}(\Atot) = 2g$.
+\end{proof}
+
+\section{Midpoint telescoping and Euler's polyhedron formula}\label{sec:planar}
+
+We now prove Theorem~\ref{thm:main}(4). Let $M = (D; \sigma, \alpha)$ be a connected planar
+map ($c = 1$): concretely, $M$ (or the central projection onto $S^2$ of a convex polyhedron in
+$\R^3$ from an interior point) is cellularly embedded on the sphere $S^2$, and its dual
+multigraph $G^* = (F, E^*)$ has one vertex $x_f \in S^2$ inside each face $f \in F$ and one
+embedded dual edge $e^*$ crossing each primal edge $e = \{d_e, \alpha(d_e)\}$, so that the cyclic
+dart order $C_f = (d_1, \dots, d_k)$ agrees with the cyclic order of dual half-edges around
+$x_f$ on the oriented sphere $S^2$. Specifically, each dart $d \in D$ represents a directed dual
+step from $f_{\mathrm{tail}}(d) := f(\alpha(d))$ to $f_{\mathrm{head}}(d) := f(d)$, contributing
+$-\tilde{a}_d = \tilde{a}_{\alpha(d)}$ to $C_{f(\alpha(d))}$ and $+\tilde{a}_d$ to $C_{f(d)}$;
+when $C_f$ is listed in counterclockwise order around $x_f$, the region immediately to the
+\emph{left} of a directed step from $x_{f(\alpha(d_p))}$ through $x_f$ to $x_{f(d_q)}$
+($d_p = \alpha(d_{\mathrm{in}})$ entering $x_f$ and $d_q = d_{\mathrm{out}}$ exiting $x_f$)
+sweeps the counterclockwise arc of darts strictly from $d_p$ to $d_q$ in $C_f$, while the region
+to its \emph{right} sweeps the complementary arc strictly from $d_q$ to $d_p$ (if $C_f$ is
+clockwise throughout $M$, left and right simply exchange roles globally). By the two-coloring /
+Jordan separation property of simple closed curves on $S^2$, every simple closed directed curve
+$\gamma^*$ in $G^*$ partitions $S^2 \setminus \gamma^* = \Omega_{\mathrm{left}} \sqcup
+\Omega_{\mathrm{right}}$ into its left and right open regions consistently along $\gamma^*$.
+
+Set $N = 3$ (so $2^{-1} = 2 = -1$ in $\Z_3$, though we retain the symbol $2^{-1}$ to make clear
+that the telescoping holds modulo any odd $N \ge 3$ on integer cycle indicators). A \emph{simple
+directed cycle} $\gamma^* = (d^{(0)}, \dots, d^{(L-1)})$ in $G^*$ ($L \ge 1$) is a closed walk
+of darts with distinct visited faces $f_r := f(\alpha(d^{(r)}))$ ($0 \le r < L$) satisfying
+$f(d^{(r)}) = f_{r+1 \bmod L}$; note that $L = 1$ occurs when a single dart $d^{(0)}$ has
+$f(\alpha(d^{(0)})) = f(d^{(0)}) = f_0$, which is a \emph{dual self-loop} at $f_0$ (a primal
+bridge of $M$). Because $\gamma^*$ traverses at most one dart from each edge orbit
+$e = \{d, \alpha(d)\}$ (for $L = 1$ it uses $d^{(0)}$ and not $\alpha(d^{(0)})$, and for $L = 2$
+a $2$-cycle uses two distinct parallel dual edges), its indicator $u := \mathbf{1}_{\gamma^*} \in \Z_3^E$, defined on darts by
+$\tilde{u}_{d^{(r)}} := +1$, $\tilde{u}_{\alpha(d^{(r)})} := -1$, and $0$ elsewhere, satisfies
+$\sum_{d \in C_f} \tilde{u}_d = (+1) + (-1) = 0$ at each $f \in \gamma^*$
+and $0$ outside $\gamma^*$, so $\mathbf{1}_{\gamma^*} \in \Fcirc_{\Z_3}(M)$.
+
+\begin{lemma}[Cycle decomposition of dual $\Z_3$-circulations]\label{lem:peeling}
+For every finite combinatorial map $M$, every circulation $a \in \Fcirc_{\Z_3}(M)$ is a
+$\Z_3$-linear combination of simple directed cycle indicators $\mathbf{1}_{\gamma^*}$ in $G^*$.
+\end{lemma}
+
+\begin{proof}
+We induct on the support size $|\supp(a)| := \#\{e \in E : a_e \neq 0\}$. If $|\supp(a)| = 0$,
+then $a = 0$ is the empty linear combination. Suppose $|\supp(a)| \ge 1$, and choose an edge
+$e_0 \in \supp(a)$. If $e_0$ is a dual self-loop ($f(d_{e_0}) = f(\alpha(d_{e_0}))$), then
+$\gamma^* := (d_{e_0})$ is a simple directed cycle of length $1$, and $a' := a - a_{e_0}\mathbf{1}_{\gamma^*}
+\in \Fcirc_{\Z_3}(M)$ vanishes on $e_0$ with $\supp(a') \subseteq \supp(a) \setminus \{e_0\}$,
+so $|\supp(a')| < |\supp(a)|$.
+
+Otherwise, restrict to the subgraph $H \subseteq G^*$ formed by the edges in $\supp(a)$. If
+$H$ contains any dual self-loop, peel it off as above; thus we may assume $H$ has no self-loops.
+At every face $f$ incident to at least one edge of $H$, the conservation law
+$\sum_{d \in C_f} \tilde{a}_d = 0$ in $\Z_3$ forbids $f$ from having degree $1$ in $H$: a single
+incident non-loop edge $e$ would contribute only one nonzero term $\pm a_e \neq 0$ to
+$\sum_{d \in C_f} \tilde{a}_d$. Because $H$ is finite, nonempty, loopless, and has minimum
+degree at least $2$, starting at any vertex $f_0$ of $H$ and walking along edges of $H$ without
+immediately traversing the reverse dart $\alpha(d)$ of the preceding dart $d$ can never get
+stuck; by the pigeonhole principle, the walk repeats a vertex within $|F| + 1$ steps. The
+segment between the first repeated vertex and its second visit is a simple directed cycle
+$\gamma^* = (d^{(0)}, \dots, d^{(L-1)})$ in $H$. Setting $c_0 := \tilde{a}_{d^{(0)}} \in
+\{\pm 1\} \subset \Z_3$, the difference $a' := a - c_0 \mathbf{1}_{\gamma^*} \in \Fcirc_{\Z_3}(M)$
+has $\tilde{a}'_{d^{(0)}} = 0$ and $\supp(a') \subseteq \supp(a) \setminus \{e(d^{(0)})\}$, so
+$|\supp(a')| \le |\supp(a)| - 1$. The induction hypothesis expresses $a'$ as a $\Z_3$-linear
+combination of simple cycle indicators, completing the proof.
+\end{proof}
+
+\begin{lemma}[Local face midpoint formula]\label{lem:midpoint}
+Let $\gamma_1^*$ be a simple directed cycle in $G^*$, put $a := \mathbf{1}_{\gamma_1^*}$, and
+let $f \in F$ be a vertex of $\gamma_1^*$, entered via dart $d_p$ ($\tilde{a}_{d_p} = -1$) and
+exited via dart $d_q \neq d_p$ ($\tilde{a}_{d_q} = +1$). Rotate the face cycle $C_f = (d_1, \dots,
+d_k)$ (using Lemma~\ref{lem:cyclic}(1)) so that $d_q = d_k$ ($1 \le p < q = k$). Then for every
+$b \in \Fcirc_{\Z_3}(M)$,
+\begin{equation}\label{eq:local_tau}
+  A_f(\mathbf{1}_{\gamma_1^*}, b) = \sum_{v=1}^k \tau_f(d_v)\,\tilde{b}_{d_v},
+  \qquad \text{where }
+  \tau_f(d_v) := \begin{cases}
+    0 & \text{if } 1 \le v < p, \\
+    -1 & \text{if } p < v < k, \\
+    -2^{-1} & \text{if } v \in \{p, k\}.
+  \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $\gamma_1^*$ is simple, $d_p$ and $d_k$ are the only darts in $C_f$ where $\tilde{a}$ is
+nonzero, with $\tilde{a}_{d_p} = -1$ and $\tilde{a}_{d_k} = +1$. Put $X_0 := 0$ and
+$X_v := \sum_{u=1}^v \tilde{a}_{d_u}$ for $1 \le v \le k$. Then $X_v = 0$ for $0 \le v < p$,
+$X_v = -1$ for $p \le v < k$, and $X_k = 0$. Since $\sum_{u=1}^k \tilde{a}_{d_u} = X_k = 0$,
+we have $\sum_{u=v+1}^k \tilde{a}_{d_u} = -X_v = -\tilde{a}_{d_v} - X_{v-1}$. Rearranging the
+double sum~\eqref{eq:Af_def} by grouping with $\tilde{b}_{d_v}$ gives
+\begin{align*}
+  A_f(a, b)
+  &= 2^{-1}\Biggl(\sum_{v=1}^k \tilde{b}_{d_v} \sum_{u=1}^{v-1} \tilde{a}_{d_u}
+                  - \sum_{v=1}^k \tilde{b}_{d_v} \sum_{u=v+1}^k \tilde{a}_{d_u}\Biggr) \\
+  &= 2^{-1} \sum_{v=1}^k \tilde{b}_{d_v}\bigl(X_{v-1} - (-X_v)\bigr)
+   = \sum_{v=1}^k 2^{-1}(X_{v-1} + X_v)\,\tilde{b}_{d_v}.
+\end{align*}
+Evaluating $\tau_f(d_v) := 2^{-1}(X_{v-1} + X_v)$ in each range gives $2^{-1}(0 + 0) = 0$ for
+$1 \le v < p$, $2^{-1}(0 + (-1)) = -2^{-1}$ at $v = p$, $2^{-1}((-1) + (-1)) = -1$ for
+$p < v < k$, and $2^{-1}((-1) + 0) = -2^{-1}$ at $v = k$, which is~\eqref{eq:local_tau}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(4)]
+By Lemma~\ref{lem:peeling} and the $\Z_3$-bilinearity of $\Atot$, to prove $\Atot(a, b) = 0$ for
+all $(a, b) \in \Fcirc_{\Z_3}(M) \times \Fcirc_{\Z_3}(M)$ on a connected planar map $M$, it
+suffices to show that $\Atot(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) = 0$ in $\Z_3$
+for every pair of simple directed cycles $\gamma_1^*, \gamma_2^*$ in $G^*$.
+
+On $S^2$, the simple closed directed curve $\gamma_1^*$ separates $S^2 \setminus \gamma_1^* =
+\Omega_{\mathrm{left}} \sqcup \Omega_{\mathrm{right}}$. Define a global edge label
+$s: E^* \to \Z_3$ on all dual edges of $G^*$ by
+\[
+  s(e^*) := \begin{cases}
+    0 & \text{if } e^* \text{ lies in } \Omega_{\mathrm{right}}, \\
+    -1 & \text{if } e^* \text{ lies in } \Omega_{\mathrm{left}}, \\
+    -2^{-1} & \text{if } e^* \text{ is an edge of } \gamma_1^*.
+  \end{cases}
+\]
+Note that every dual edge $e^* \notin \gamma_1^*$ has open interior disjoint from $\gamma_1^*$
+and hence lies wholly in $\Omega_{\mathrm{left}}$ or wholly in $\Omega_{\mathrm{right}}$.
+
+First, we verify the case where $\gamma_1^* = (d_0)$ is a dual self-loop of length $1$ based at
+a face $f_0$ (corresponding to a primal bridge $e_0$). If $\gamma_2^*$ is $\gamma_1^*$ or its
+reverse ($\mathbf{1}_{\gamma_2^*} = \pm \mathbf{1}_{\gamma_1^*}$), then
+$\Atot(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) = \pm\Atot(\mathbf{1}_{\gamma_1^*},
+\mathbf{1}_{\gamma_1^*}) = 0$ immediately by Lemma~\ref{lem:cyclic}(2); if $\gamma_2^*$ is any
+other simple directed cycle, then $e_0^*$ is a simple closed Jordan loop on $S^2$ enclosing one
+bridge-component of $M$ without sharing $e_0^*$ with $\gamma_2^*$, and because $x_{f_0}$ is a
+cut-point separating $\Omega_{\mathrm{left}}$ from $\Omega_{\mathrm{right}}$ in
+$S^2 \setminus (e_0^* \setminus \{x_{f_0}\})$, $\gamma_2^*$ cannot enter $x_{f_0}$ from one region
+and exit into the other without repeating $x_{f_0}$, so every edge of $\gamma_2^*$ lies on the
+same side of $e_0^*$ and~\eqref{eq:local_tau} gives
+$A_f(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) = s(e_{\mathrm{out}}^*(f)) -
+s(e_{\mathrm{in}}^*(f)) = 0$ at every $f \in \gamma_2^*$.
+
+Now let $\gamma_1^*$ have length at least $2$ and let $\gamma_2^*$ be any simple directed cycle
+in $G^*$ (possibly equal to $\gamma_1^*$, reversed, crossing $\gamma_1^*$, or sharing arbitrarily
+many edges with $\gamma_1^*$). Put $b := \mathbf{1}_{\gamma_2^*}$. For any face $f \notin
+\gamma_2^*$, we have $\tilde{b}_d = 0$ for all $d \in C_f$, so $A_f(\mathbf{1}_{\gamma_1^*},
+\mathbf{1}_{\gamma_2^*}) = 0$. For each face $f$ visited by $\gamma_2^*$, let $e_{\mathrm{in}}^*(f)$
+and $e_{\mathrm{out}}^*(f)$ be the unique incoming and outgoing dual edges of $\gamma_2^*$ at
+$f$, corresponding in $C_f$ to the two nonzero values $\tilde{b}_{d_{\mathrm{in}}} = -1$ and
+$\tilde{b}_{d_{\mathrm{out}}} = +1$:
+\begin{itemize}
+\item If $f \notin \gamma_1^*$, then $A_f(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) = 0$,
+and simultaneously $x_f$ lies in a single connected component ($\Omega_{\mathrm{left}}$ or
+$\Omega_{\mathrm{right}}$) of $S^2 \setminus \gamma_1^*$, so both $e_{\mathrm{in}}^*(f)$ and
+$e_{\mathrm{out}}^*(f)$ lie in that same region and $s(e_{\mathrm{out}}^*(f)) -
+s(e_{\mathrm{in}}^*(f)) = 0$.
+\item If $f \in \gamma_1^*$, then in the rotated cyclic order $C_f = (d_1, \dots, d_k)$ of
+Lemma~\ref{lem:midpoint}, the darts $d_1, \dots, d_{p-1}$ emanate from $x_f$ into
+$\Omega_{\mathrm{right}}$ (where $\tau_f(d_v) = 0 = s(e^*(d_v))$), the darts $d_{p+1}, \dots,
+d_{k-1}$ emanate into $\Omega_{\mathrm{left}}$ (where $\tau_f(d_v) = -1 = s(e^*(d_v))$), and the
+two darts $d_p, d_k$ belong to $\gamma_1^*$ itself (where $\tau_f(d_v) = -2^{-1} = s(e^*(d_v))$).
+Thus $\tau_f(d) = s(e^*(d))$ holds for \emph{every} dart $d \in C_f$, and
+Lemma~\ref{lem:midpoint} yields
+\[
+  A_f(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*})
+  = \tau_f(d_{\mathrm{out}}) \cdot (+1) + \tau_f(d_{\mathrm{in}}) \cdot (-1)
+  = s\bigl(e_{\mathrm{out}}^*(f)\bigr) - s\bigl(e_{\mathrm{in}}^*(f)\bigr).
+\]
+\end{itemize}
+In both cases, $A_f(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) =
+s(e_{\mathrm{out}}^*(f)) - s(e_{\mathrm{in}}^*(f))$ at every vertex $f$ of $\gamma_2^*$. Writing
+$\gamma_2^*$ as the cyclic sequence of vertices $f^{(0)}, f^{(1)}, \dots, f^{(M-1)}$ where
+$e_{\mathrm{out}}^*(f^{(r)}) = e_{\mathrm{in}}^*(f^{(r+1 \bmod M)})$, the global Shoelace sum
+telescopes around $\gamma_2^*$:
+\[
+  \Atot(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*})
+  = \sum_{r=0}^{M-1} \Bigl(s\bigl(e_{\mathrm{out}}^*(f^{(r)})\bigr)
+                         - s\bigl(e_{\mathrm{in}}^*(f^{(r)})\bigr)\Bigr)
+  = 0 \in \Z_3.
+\]
+Therefore $\Atot(a, b) = 0$ for all $(a, b) \in \Fcirc_{\Z_3}(M) \times \Fcirc_{\Z_3}(M)$.
+Substituting $\Atot \equiv 0$, $N = 3$, and $c = 1$ into~\eqref{eq:weyl_expect} gives
+$1 = 3^{(V - E + F) - 2}$, and taking base-$3$ logarithms yields $V - E + F = 2$.
+\end{proof}
+
+\section{Worked examples and sharpness counterexamples}\label{sec:examples}
+
+We illustrate how the midpoint label $-2^{-1}$ resolves shared-edge overlaps on planar
+polyhedra, and then record explicit counterexamples showing that every hypothesis leading to
+$V - E + F = 2$ in Theorem~\ref{thm:main} is sharp.
+
+\begin{example}[Shared-edge cancellation on the tetrahedron $K_4$]\label{ex:tetra}
+Consider the planar tetrahedron $K_4$ ($V = 4$, $E = 6$, $F = 4$, self-dual $G^* \cong K_4$),
+with dual vertices $F = \{f_0, f_1, f_2, f_3\}$ where $f_0$ is the outer face and $f_1, f_2, f_3$
+are the three bounded triangular faces arranged counterclockwise around the central vertex. Let
+$\gamma_1^*$ be the directed dual $3$-cycle $f_1 \to f_2 \to f_3 \to f_1$ (bounding the central
+vertex on its left, $\Omega_{\mathrm{left}}$, and $f_0$ on its right, $\Omega_{\mathrm{right}}$),
+and let $\gamma_2^*$ be the directed dual $3$-cycle $f_1 \to f_2 \to f_0 \to f_1$, which
+\emph{shares the edge $e_{12}^* = (f_1 \to f_2)$ with $\gamma_1^*$}! Here:
+\begin{itemize}
+\item at $f_1$, $\gamma_2^*$ enters from $f_0$ via $e_{01}^* \subset \Omega_{\mathrm{right}}$
+($s = 0$) and exits along the shared edge $e_{12}^* \in \gamma_1^*$ ($s = -2^{-1}$), so the
+individual face Shoelace term is \emph{nonzero}:
+$A_{f_1}(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) = -2^{-1} - 0 = -2^{-1} = +1 \in \Z_3$;
+\item at $f_2$, $\gamma_2^*$ enters along the shared edge $e_{12}^* \in \gamma_1^*$ ($s = -2^{-1}$)
+and exits to $f_0$ via $e_{20}^* \subset \Omega_{\mathrm{right}}$ ($s = 0$), giving the opposite
+nonzero midpoint jump $A_{f_2}(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) = 0 - (-2^{-1})
+= +2^{-1} = -1 \in \Z_3$;
+\item at $f_0 \notin \gamma_1^*$ and $f_3 \notin \gamma_2^*$, $A_{f_0} = A_{f_3} = 0$.
+\end{itemize}
+Summing gives $\Atot(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) = (-2^{-1}) + (+2^{-1})
++ 0 + 0 = 0$. Without the exact half-weight $2^{-1}$ in~\eqref{eq:Af_def} (hence the requirement
+that $N$ be odd), shared edges between $\gamma_1^*$ and $\gamma_2^*$ would fail to telescope.
+\end{example}
+
+\begin{proposition}[Sharpness counterexamples]\label{prop:sharp}
+Each structural ingredient in Theorem~\ref{thm:main} is necessary:
+\begin{enumerate}
+\item \emph{Non-commutativity.} Replacing $W(a_e, b_e)$ ($X Z = \omega_N Z X$) by commuting
+diagonal matrices $D(a_e) \otimes D(b_e)$ on $\C^N \otimes \C^N$ makes the holonomy phase
+equal $1$ on \emph{every} map regardless of genus; in the dart contraction, $N^V$ drops to
+$N^{2c}$, leaving $1$ after normalization so that $V$ disappears completely.
+\item \emph{Connectedness ($c = 1$).} Let $M = M_1 \sqcup M_2$ be the disjoint union of two
+single-loop planar maps, with $D = \{0, 1, 2, 3\}$, $\sigma = (0\,1)(2\,3)$,
+$\alpha = (0\,1)(2\,3)$, and $\varphi = (0)(1)(2)(3)$, so $c = 2$, $V = 2$, $E = 2$, and
+$F = 4$. Every face has length $1$, so $\Fcirc_{\Z_N}(M) = \{0\}$ and $\Atot = 0$;
+identity~\eqref{eq:weyl_expect} gives $1 = N^{(2 - 2 + 4) - 4} = N^0$, whereas
+$V - E + F = 4 = 2c \neq 2$.
+\item \emph{Planarity ($g = 0$).} Let $M_{\mathrm{torus}}$ be the one-vertex, two-loop torus map
+with $D = \{0, 1, 2, 3\}$, $\sigma = (0\,1\,2\,3)$, $\alpha = (0\,2)(1\,3)$, and single face
+cycle $\varphi = \sigma\alpha = (0\,3\,2\,1)$, so $c = 1$, $V = 1$, $E = 2$, and $F = 1$
+($V - E + F = 0$). Taking $d_{e_1} = 0$ and $d_{e_2} = 1$, around $C_f = (0, 3, 2, 1)$ the
+signed dart vector is $(\tilde{a}_0, \tilde{a}_3, \tilde{a}_2, \tilde{a}_1) = (a_1, -a_2, -a_1,
+a_2)$, whose sum vanishes automatically for all $(a_1, a_2) \in \Z_N^2$. Thus $\Fcirc_{\Z_N}(M_{\mathrm{torus}}) = \Z_N^2$, and~\eqref{eq:Af_def} evaluates to the
+symplectic determinant $\Atot\bigl((a_1, a_2), (b_1, b_2)\bigr) = -(a_1 b_2 - b_1 a_2) \in \Z_N$.
+Because the two dual cycles cross transversely once without separating the torus, $\Atot$ has
+rank $2$ over $\F_p$, and the character average is $\frac{1}{N^4}\sum_{a_1,a_2,b_1,b_2 \in \Z_N}
+\omega_N^{-(a_1 b_2 - b_1 a_2)} = N^{-2} = N^{(1 - 2 + 1) - 2}$, confirming
+$V - E + F = 0 \neq 2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+All assertions are proved by the explicit calculations displayed in~(1)--(3); note in~(3) that
+listing the six ordered pairs $(r, s)$ ($1 \le r < s \le 4$) for $\tilde{a} = (a_1, -a_2, -a_1,
+a_2)$ and $\tilde{b} = (b_1, -b_2, -b_1, b_2)$ gives
+$(r, s) = (1, 2): -a_1 b_2 + b_1 a_2$;
+$(1, 3): -a_1 b_1 + b_1 a_1 = 0$;
+$(1, 4): a_1 b_2 - b_1 a_2$;
+$(2, 3): a_2 b_1 - b_2 a_1$;
+$(2, 4): -a_2 b_2 + b_2 a_2 = 0$;
+and $(3, 4): -a_1 b_2 + b_1 a_2$, whose sum is $-2(a_1 b_2 - b_1 a_2)$ and hence, after
+multiplying by $2^{-1}$, equals $-(a_1 b_2 - b_1 a_2)$ in $\Z_N$.
+\end{proof}
+
+\begin{remark}[Code and verification archive]\label{rem:anc}
+All proofs in this paper are self-contained pen-and-paper arguments. As an independent check,
+the standalone Python~3 script \texttt{anc/verify.py} (standard library only) verifies
+Lemma~\ref{lem:cyclic}, the Weyl identities of Lemma~\ref{lem:weyl}, the expectation
+formula~\eqref{eq:weyl_expect} for prime and composite odd moduli $N \in \{3, 5, 9\}$ across
+planar maps (including bridges, loops, dumbbells, $K_4$, the cube, and the octahedron),
+disconnected maps ($c = 2$), and higher-genus maps ($g = 1, 2$), as well as pairwise midpoint
+telescoping across $3{,}565$ pairs of simple dual cycles. The source, verification script, and
+output log are archived at
+\href{https://doi.org/10.5281/zenodo.24907598}{doi:10.5281/\allowbreak zenodo.\allowbreak 24907598}
+and \url{https://github.com/tommac/weyl-heisenberg-euler}.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{AignerZiegler2018}
+M.~Aigner and G.~M. Ziegler, \emph{Proofs from THE BOOK}, 6th ed., Springer, Berlin, 2018,
+\href{https://doi.org/10.1007/978-3-662-57265-8}{doi:10.1007/\allowbreak 978-3-662-57265-8}.
+
+\bibitem{BakerNorine2007}
+M.~Baker and S.~Norine, Riemann--Roch and Abel--Jacobi theory on a finite graph,
+\emph{Adv. Math.} \textbf{215} (2007), 766--788,
+\href{https://doi.org/10.1016/j.aim.2007.04.012}{doi:10.1016/\allowbreak j.aim.2007.04.012}.
+
+\bibitem{Blanchet2023}
+C.~Blanchet, Heisenberg homology of ribbon graphs, in \emph{Essays in Geometry}, IRMA Lect.
+Math. Theor. Phys., Vol.~34, EMS Press, Berlin, 2023, pp.~141--154,
+\href{https://doi.org/10.4171/IRMA/34/10}{doi:10.4171/\allowbreak IRMA/34/10}.
+
+\bibitem{BollobasRiordan2001}
+B.~Bollob\'as and O.~Riordan, A polynomial invariant of graphs on orientable surfaces,
+\emph{Proc. London Math. Soc. (3)} \textbf{83} (2001), 513--531,
+\href{https://doi.org/10.1112/plms/83.3.513}{doi:10.1112/\allowbreak plms/83.3.513}.
+
+\bibitem{Euler1758}
+L.~Euler, Elementa doctrinae solidorum, \emph{Novi Commentarii Academiae Scientiarum
+Petropolitanae} \textbf{4} (1758), 109--140.
+
+\bibitem{Frobenius1896}
+F.~G. Frobenius, \"Uber Gruppencharaktere, \emph{Sitzungsber. K\"onigl. Preuss. Akad. Wiss.
+Berlin} (1896), 985--1021.
+
+\bibitem{Jacques1968}
+A.~Jacques, Sur le genre d'une paire de substitutions, \emph{C. R. Acad. Sci. Paris S\'er.~A}
+\textbf{267} (1968), 625--627.
+
+\bibitem{Mednykh1978}
+A.~D. Mednykh, Determination of the number of nonequivalent coverings over a compact Riemann
+surface, \emph{Dokl. Akad. Nauk SSSR} \textbf{239} (1978), 269--271; English transl.,
+\emph{Soviet Math. Dokl.} \textbf{19} (1978), 318--322.
+
+\bibitem{Migdal1975}
+A.~A. Migdal, Recursion equations in gauge field theories, \emph{Zh. Eksp. Teor. Fiz.}
+\textbf{69} (1975), 810--822; English transl., \emph{Sov. Phys. JETP} \textbf{42} (1975),
+413--418.
+
+\bibitem{Ree1971}
+R.~Ree, A theorem on permutations, \emph{J. Combinatorial Theory Ser.~A} \textbf{10} (1971),
+174--175,
+\href{https://doi.org/10.1016/0097-3165(71)90020-3}{doi:10.1016/\allowbreak 0097-3165(71)\allowbreak 90020-3}.
+
+\bibitem{Richeson2008}
+D.~S. Richeson, \emph{Euler's Gem: The Polyhedron Formula and the Birth of Topology}, Princeton
+University Press, Princeton, NJ, 2008,
+\href{https://doi.org/10.1515/9781400838561}{doi:10.1515/\allowbreak 9781400838561}.
+
+\bibitem{VonStaudt1847}
+K.~G.~C. von Staudt, \emph{Geometrie der Lage}, Bauer und Raspe, N\"urnberg, 1847.
+
+\bibitem{Weyl1927}
+H.~Weyl, Quantenmechanik und Gruppentheorie, \emph{Z. Physik} \textbf{46} (1927), 1--46,
+\href{https://doi.org/10.1007/BF02055756}{doi:10.1007/\allowbreak BF02055756}.
+
+\bibitem{Witten1991}
+E.~Witten, On quantum gauge theories in two dimensions, \emph{Commun. Math. Phys.} \textbf{141}
+(1991), 153--209,
+\href{https://doi.org/10.1007/BF02100009}{doi:10.1007/\allowbreak BF02100009}.
+
+\end{thebibliography}
+
+\end{document}
