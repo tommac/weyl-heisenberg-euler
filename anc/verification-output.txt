@@ -1,6 +1,7 @@
 $ python3 anc/verify.py
-[PASS] 1. Exact integer cyclic invariance of face Shoelace form verified.
-[PASS] 2. Weyl clock-and-shift trace, multiplication, and completeness verified.
+Runtime: Python 3.14.6 (macOS-26.7.3-arm64-arm-64bit-Mach-O)
+[PASS] 1. Symbolic Q-ring cyclic invariance (3 <= k <= 7) and torus determinant verified.
+[PASS] 2. Z X = omega X Z, W(p,q) = omega^(-pq/2) Z^q X^p (incl. |0> at p=q=1), and completeness verified (max_err=5.62e-15).
 [PASS] 3. Character expectation N^((V-E+F)-2c) verified across g = 0, 1, 2 and disconnected maps.
-[PASS] 4. Verified 3565 pairs of simple dual cycles: all A_tot == 0 mod 3.
+[PASS] 4. Local region-label identity A_f(1_gamma, b) = sum s(e) b_d verified across 23691 face evaluations (3565 cycle pairs, incl. self-loop bridge & K4=[1,2,0,0]).
 ALL CHECKS PASSED.

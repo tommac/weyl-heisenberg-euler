@@ -1,7 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1.2in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \emergencystretch=1.5em
 
 \newtheorem{theorem}{Theorem}
@@ -54,10 +54,10 @@ connected combinatorial map ($c = 1$) obeys Ree's inequality $V - E + F \le 2$. 
 every odd prime $p$, the genus defect $2 - (V - E + F) = 2g$ equals the symplectic rank of
 $A_{\mathrm{tot}}$ over $\mathbb{F}_p$ and is therefore an even nonnegative integer. Third, on
 any connected planar map or convex polyhedron, decomposing dual $\mathbb{Z}_3$-circulations
-into simple directed dual cycles and applying a half-sided midpoint telescoping identity across
-Jordan curves shows that $A_{\mathrm{tot}}(a, b) = 0$ in $\mathbb{Z}_3$ identically (even
-across shared edges and primal bridges), yielding $3^{(V - E + F) - 2} = 1$ and hence an
-elementary proof of Euler's polyhedron formula $V - E + F = 2$.
+into simple directed dual cycles and expressing every face contribution via one Jordan
+region-label function shows that $A_{\mathrm{tot}}(a, b) = 0$ in $\mathbb{Z}_3$ identically
+(including primal bridges, digons, and shared edges), yielding $3^{(V - E + F) - 2} = 1$ and
+hence an elementary proof of Euler's polyhedron formula $V - E + F = 2$.
 \end{abstract}
 
 \maketitle
@@ -124,26 +124,35 @@ $N = 3$ and $c = 1$ gives $3^{(V - E + F) - 2} = 1$, and hence $V - E + F = 2$.
 It is instructive to compare Theorem~\ref{thm:main} with classical character sums on surfaces
 and ribbon-graph invariants:
 \begin{itemize}
-\item \emph{Frobenius--Mednykh character formulas and 2D lattice Yang--Mills theory.}
+\item \emph{Frobenius--Mednykh character formulas, 2D lattice Yang--Mills theory, and matrix-algebra state sums.}
 Frobenius~\cite{Frobenius1896}, Mednykh~\cite{Mednykh1978}, Migdal~\cite{Migdal1975}, and
-Witten~\cite{Witten1991} evaluate $\sum_{\rho} (\dim \rho)^{\chi(\Sigma_g)}$ to count
-homomorphisms from the surface group $\pi_1(\Sigma_g) = \langle a_1, b_1, \dots, a_g, b_g \mid
-\prod_{r=1}^g [a_r, b_r] = 1\rangle$ into a finite or compact group. Those derivations
-\emph{assume} Euler's formula $\chi(\Sigma_g) = V - E + F = 2 - 2g$ in advance, reducing a
-cellular decomposition to a single $4g$-gon by contracting a spanning tree and merging faces.
-Theorem~\ref{thm:main} reverses the logical direction completely: we work directly on an
+Witten~\cite{Witten1991} evaluate $\sum_{\rho} (\dim \rho)^{\chi(\Sigma_g)}$ via two-dimensional
+topological lattice state sums to count homomorphisms from the surface group
+$\pi_1(\Sigma_g) = \langle a_1, b_1, \dots, a_g, b_g \mid \prod_{r=1}^g [a_r, b_r] = 1\rangle$
+into a finite or compact group. From a state-sum viewpoint, our partition sum $Z_N(M)$
+in~\eqref{eq:Z_def} uses the finite matrix algebra $\mathrm{Mat}_N(\C)$ spanned by the $N^2$
+unitary Weyl operators $W(p, q)$, whose completeness identity~\eqref{eq:W_complete} contracts
+edges to $N^V$ while its normalized face trace filters onto dual $\Z_N$-circulations weighted
+by $\omega_N^{-A_f(a,b)}$. Crucially, whereas Frobenius--Mednykh and lattice gauge derivations
+\emph{assume} Euler's formula $\chi(\Sigma_g) = V - E + F = 2 - 2g$ in advance (reducing a
+cellular decomposition to a single $4g$-gon by contracting a spanning tree and merging faces),
+Theorem~\ref{thm:main} reverses the logical direction: we evaluate $Z_N(M)$ directly on an
 arbitrary unreduced dart triple $(D; \sigma, \alpha)$ with no spanning-tree contraction, no
 face merging, and no group character theory, and then prove $\Atot \equiv 0 \pmod 3$ on $S^2$
-by an elementary midpoint telescoping identity to \emph{deduce} $V - E + F = 2$.
-\item \emph{Permutation genus and ribbon polynomials.} Jacques~\cite{Jacques1968} and
-Ree~\cite{Ree1971} proved the permutation inequality $c(\sigma) + c(\alpha) + c(\sigma\alpha)
-\le |D| + 2c$ by inductive transposition factoring (edge deletion-contraction in disguise).
-Bollob\'as and Riordan~\cite{BollobasRiordan2001} defined ribbon-graph polynomials via deletion-contraction
-recurrences, Baker and Norine~\cite{BakerNorine2007} developed graph Riemann--Roch theory around
-the planar-blind cyclomatic number $E - V + 1$, and C.~Blanchet~\cite{Blanchet2023} studied
-homological Heisenberg representations on thickened surfaces assuming classical algebraic
-topology. None of these derives the finite expectation law~\eqref{eq:weyl_expect} or uses
-modular Shoelace telescoping to prove Euler's formula.
+via Jordan region labels to \emph{deduce} $V - E + F = 2$.
+\item \emph{Permutation genus, ribbon polynomials, and Heisenberg intersection pairings.}
+Jacques~\cite{Jacques1968} and Ree~\cite{Ree1971} proved the permutation inequality
+$c(\sigma) + c(\alpha) + c(\sigma\alpha) \le |D| + 2c$ by inductive transposition factoring
+(edge deletion-contraction in disguise), Bollob\'as and Riordan~\cite{BollobasRiordan2001}
+defined ribbon-graph polynomials via deletion-contraction recurrences, and Baker and
+Norine~\cite{BakerNorine2007} developed graph Riemann--Roch theory around the planar-blind
+cyclomatic number $E - V + 1$. Closest to our pairing $\Atot$ is C.~Blanchet's Heisenberg
+homology of ribbon graphs~\cite{Blanchet2023} (and the classical ribbon-graph / surface
+homological intersection pairing): our local face Shoelace sum $A_f(a, b)$ provides an explicit
+cyclic-order-invariant cellular cochain realization of that skew intersection form directly on
+dual $1$-cycles $\Fcirc_{\Z_N}(M)$, without quotienting by boundaries or presupposing homology
+groups, and pairs it with the finite Weyl contraction~\eqref{eq:weyl_expect} and planar
+Jordan cancellation to establish Euler's formula.
 \end{itemize}
 
 \begin{remark}[Why Theorem~\ref{thm:main} is genuinely non-homological]\label{rem:nonhom}
@@ -224,8 +233,10 @@ Let $M = (D; \sigma, \alpha)$ be a finite combinatorial map and $N \ge 3$ an odd
 $A_f(a, b)$ is independent of the choice of starting dart $d_1$ in $C_f$.
 \item $\Atot$ is $\Z_N$-bilinear and satisfies $\Atot(a, a) = 0$ and
 $\Atot(b, a) = -\Atot(a, b)$ for all $a, b \in \Fcirc_{\Z_N}(M)$.
-\item Reversing the chosen reference dart $d_e \leftrightarrow \alpha(d_e)$ on any subset of
-edges acts by a $\Z_N$-module automorphism of $\Fcirc_{\Z_N}(M)$ preserving $\Atot$ identically.
+\item Reversing the chosen reference dart $d_e \leftrightarrow \alpha(d_e)$ on any subset
+$S \subseteq E$ induces a $\Z_N$-module coordinate isomorphism between the corresponding
+edge-coordinate representations of $\Fcirc_{\Z_N}(M)$ (leaving the underlying antisymmetric
+dart circulations $\tilde{a} : D \to \Z_N$ and $\Atot$ identically unchanged).
 \end{enumerate}
 \end{lemma}
 
@@ -252,25 +263,31 @@ $\Z_N$-bilinear form in $(a, b)$. Setting $b = a$ makes every summand
 $\tilde{a}_{d_r}\tilde{a}_{d_s} - \tilde{a}_{d_r}\tilde{a}_{d_s} = 0$, so $A_f(a, a) = 0$ and
 $\Atot(a, a) = 0$; swapping $a \leftrightarrow b$ negates every summand.
 
-(3) If the reference dart on an edge $e_0$ is changed from $d_{e_0}$ to $\alpha(d_{e_0})$, the
-involution $a_{e_0} \mapsto -a_{e_0}$ (fixing $a_e$ for $e \neq e_0$) leaves the dart values
-$\tilde{a}_d$ unchanged for every $d \in D$, and hence preserves both $\Fcirc_{\Z_N}(M)$ and
-each $A_f(a, b)$.
+(3) If the reference darts on a subset $S \subseteq E$ are changed from $d_e$ to
+$d'_e := \alpha(d_e)$ ($e \in S$), the $\Z_N$-module isomorphism negating coordinates $a_e \mapsto
+-a_e$ for $e \in S$ (and fixing $a_e$ for $e \notin S$) maps the edge-coordinate representation
+$\Fcirc_{\Z_N}(M; \{d_e\})$ bijectively onto $\Fcirc_{\Z_N}(M; \{d'_e\})$ while leaving the
+intrinsic dart values $\tilde{a}_d$ unchanged for every $d \in D$, and hence preserves every
+face form $A_f(a, b)$ and $\Atot(a, b)$ identically.
 \end{proof}
 
 \section{Weyl clock-and-shift contractions and the trace identity}\label{sec:trace}
 
 Let $\{|x\rangle\}_{x \in \Z_N}$ denote the standard orthonormal basis of $\C^N$ indexed by
-$\Z_N$, and put $\omega_N := e^{2\pi i / N}$. Recall Weyl's clock and shift matrices $Z, X \in
-U(N)$, defined by $Z|x\rangle := \omega_N^x |x\rangle$ and $X|x\rangle := |x + 1\rangle$, which
-obey $X Z = \omega_N Z X$~\cite{Weyl1927}. For odd $N \ge 3$ and any $(p, q) \in \Z_N^2$, we
-define the phase-symmetrized Weyl operator $W(p, q) := \omega_N^{2^{-1}pq} Z^q X^p$ on $\C^N$,
-whose action on $|x\rangle$ and $(y, x)$-matrix entry are
+$\Z_N$, and put $\omega_N := e^{2\pi i / N}$. For odd $N \ge 3$ and any $(p, q) \in \Z_N^2$, we
+define the phase-symmetrized Weyl operator $W(p, q) \in U(N)$ on $\C^N$ directly by its basis
+action and $(y, x)$-matrix entries:
 \begin{equation}\label{eq:W_def}
-  W(p, q)|x\rangle = \omega_N^{\,q(x + 2^{-1}p)} |x + p\rangle, \qquad
+  W(p, q)|x\rangle := \omega_N^{\,q(x + 2^{-1}p)} |x + p\rangle, \qquad
   W(p, q)_{y, x} = \delta_{y, x + p}\,\omega_N^{\,q(x + 2^{-1}p)},
 \end{equation}
-where $\delta_{u, v} \in \{0, 1\}$ denotes the Kronecker delta on $\Z_N$.
+where $\delta_{u, v} \in \{0, 1\}$ denotes the Kronecker delta on $\Z_N$. In terms of Weyl's
+clock and shift matrices $Z, X \in U(N)$~\cite{Weyl1927}, defined by
+$Z|x\rangle := \omega_N^x |x\rangle$ and $X|x\rangle := |x + 1\rangle$---which obey
+$Z X = \omega_N X Z$ (since $Z X|x\rangle = \omega_N^{x+1}|x+1\rangle = \omega_N X Z|x\rangle$)---one
+has $Z^q X^p|x\rangle = \omega_N^{q(x + p)}|x + p\rangle$, so~\eqref{eq:W_def} admits the exact
+operator factorization $W(p, q) = \omega_N^{-2^{-1}pq} Z^q X^p$ (noting $1 - 2^{-1} = 2^{-1}$ in
+$\Z_N$; e.g., $W(1, 1)|0\rangle = \omega_N^{2^{-1}}|1\rangle = \omega_N^{-2^{-1}} Z X|0\rangle$).
 
 \begin{lemma}[Weyl multiplication, face holonomy, trace filter, and edge completeness]\label{lem:weyl}
 Let $N \ge 3$ be an odd integer.
@@ -463,39 +480,54 @@ with $p^{(V - E + F) - 2}$ from~\eqref{eq:weyl_expect} proves
 $2 - (V - E + F) = \rk_{\F_p}(\Atot) = 2g$.
 \end{proof}
 
-\section{Midpoint telescoping and Euler's polyhedron formula}\label{sec:planar}
+\section{Jordan region labels and Euler's polyhedron formula}\label{sec:planar}
 
 We now prove Theorem~\ref{thm:main}(4). Let $M = (D; \sigma, \alpha)$ be a connected planar
 map ($c = 1$): concretely, $M$ (or the central projection onto $S^2$ of a convex polyhedron in
-$\R^3$ from an interior point) is cellularly embedded on the sphere $S^2$, and its dual
-multigraph $G^* = (F, E^*)$ has one vertex $x_f \in S^2$ inside each face $f \in F$ and one
-embedded dual edge $e^*$ crossing each primal edge $e = \{d_e, \alpha(d_e)\}$, so that the cyclic
-dart order $C_f = (d_1, \dots, d_k)$ agrees with the cyclic order of dual half-edges around
-$x_f$ on the oriented sphere $S^2$. Specifically, each dart $d \in D$ represents a directed dual
-step from $f_{\mathrm{tail}}(d) := f(\alpha(d))$ to $f_{\mathrm{head}}(d) := f(d)$, contributing
-$-\tilde{a}_d = \tilde{a}_{\alpha(d)}$ to $C_{f(\alpha(d))}$ and $+\tilde{a}_d$ to $C_{f(d)}$;
-when $C_f$ is listed in counterclockwise order around $x_f$, the region immediately to the
-\emph{left} of a directed step from $x_{f(\alpha(d_p))}$ through $x_f$ to $x_{f(d_q)}$
-($d_p = \alpha(d_{\mathrm{in}})$ entering $x_f$ and $d_q = d_{\mathrm{out}}$ exiting $x_f$)
-sweeps the counterclockwise arc of darts strictly from $d_p$ to $d_q$ in $C_f$, while the region
-to its \emph{right} sweeps the complementary arc strictly from $d_q$ to $d_p$ (if $C_f$ is
-clockwise throughout $M$, left and right simply exchange roles globally). By the two-coloring /
-Jordan separation property of simple closed curves on $S^2$, every simple closed directed curve
-$\gamma^*$ in $G^*$ partitions $S^2 \setminus \gamma^* = \Omega_{\mathrm{left}} \sqcup
-\Omega_{\mathrm{right}}$ into its left and right open regions consistently along $\gamma^*$.
+$\R^3$ from an interior point) is cellularly embedded on the oriented sphere $S^2$, with each
+vertex cycle of $\sigma$ ordered counterclockwise around its primal vertex on $S^2$. Then each
+face cycle $C_f = (d_1, \dots, d_k)$ ($d_{r+1} = \varphi(d_r)$, $\varphi = \sigma\alpha$) walks
+around the boundary of face $f$ keeping the interior of $f$ on its right; in the dual multigraph
+$G^* = (F, E^*)$, which has one vertex $x_f \in S^2$ inside each face $f \in F$ and one embedded
+dual edge $e^*$ crossing each primal edge $e = \{d_e, \alpha(d_e)\}$, the cyclic order $C_f =
+(d_1, \dots, d_k)$ lists the dual half-edges at $x_f$ in \emph{clockwise} cyclic order around
+$x_f$ on $S^2$ (if $\sigma$ is chosen clockwise throughout $M$, $C_f$ is counterclockwise around
+$x_f$ and left/right simply swap globally below).
 
-Set $N = 3$ (so $2^{-1} = 2 = -1$ in $\Z_3$, though we retain the symbol $2^{-1}$ to make clear
-that the telescoping holds modulo any odd $N \ge 3$ on integer cycle indicators). A \emph{simple
+Throughout this section we adhere to one uniform \emph{head-dart convention}: writing $f(d) \in F$
+for the unique face whose cycle $C_{f(d)}$ contains dart $d \in D$, each dart $d$ represents a
+directed dual step from $f_{\mathrm{tail}}(d) := f(\alpha(d))$ into
+$f_{\mathrm{head}}(d) := f(d)$. Thus, when a dual step $d$ enters $f = f(d)$, the dart lying in
+$C_f$ is $d$ itself; when a dual step $d'$ exits $f = f(\alpha(d'))$, the dart of that edge
+lying in $C_f$ is $\alpha(d')$. When a directed walk enters $x_f$ via incoming dart
+$d_{\mathrm{in}} \in C_f$ and exits via outgoing step $d_{\mathrm{out}}$ (whose half-edge at
+$x_f$ is $d_{\mathrm{exit}} := \alpha(d_{\mathrm{out}}) \in C_f$, $d_{\mathrm{exit}} \neq
+d_{\mathrm{in}}$), moving clockwise around $x_f$ from $d_{\mathrm{in}}$ to $d_{\mathrm{exit}}$
+sweeps the dual half-edges emanating into the region immediately to the \emph{left} of the
+directed path, while moving clockwise from $d_{\mathrm{exit}}$ back to $d_{\mathrm{in}}$ sweeps
+the dual half-edges emanating into the region immediately to its \emph{right}. By the Jordan
+curve theorem on $S^2$, every simple closed directed curve $\gamma_1^*$ in $G^*$ partitions
+$S^2 \setminus \gamma_1^* = \Omega_{\mathrm{left}} \sqcup \Omega_{\mathrm{right}}$ into its left
+and right open regions consistently along $\gamma_1^*$.
+
+Set $N = 3$ (retaining $2^{-1} \equiv 2 \equiv -1 \pmod 3$ so it is transparent that the region
+cancellation holds modulo any odd $N \ge 3$ on integer cycle indicators). A \emph{simple
 directed cycle} $\gamma^* = (d^{(0)}, \dots, d^{(L-1)})$ in $G^*$ ($L \ge 1$) is a closed walk
-of darts with distinct visited faces $f_r := f(\alpha(d^{(r)}))$ ($0 \le r < L$) satisfying
-$f(d^{(r)}) = f_{r+1 \bmod L}$; note that $L = 1$ occurs when a single dart $d^{(0)}$ has
-$f(\alpha(d^{(0)})) = f(d^{(0)}) = f_0$, which is a \emph{dual self-loop} at $f_0$ (a primal
-bridge of $M$). Because $\gamma^*$ traverses at most one dart from each edge orbit
-$e = \{d, \alpha(d)\}$ (for $L = 1$ it uses $d^{(0)}$ and not $\alpha(d^{(0)})$, and for $L = 2$
-a $2$-cycle uses two distinct parallel dual edges), its indicator $u := \mathbf{1}_{\gamma^*} \in \Z_3^E$, defined on darts by
-$\tilde{u}_{d^{(r)}} := +1$, $\tilde{u}_{\alpha(d^{(r)})} := -1$, and $0$ elsewhere, satisfies
-$\sum_{d \in C_f} \tilde{u}_d = (+1) + (-1) = 0$ at each $f \in \gamma^*$
-and $0$ outside $\gamma^*$, so $\mathbf{1}_{\gamma^*} \in \Fcirc_{\Z_3}(M)$.
+of darts satisfying $f(d^{(r)}) = f(\alpha(d^{(r+1 \bmod L)}))$ whose visited dual vertices
+$f_r := f(\alpha(d^{(r)}))$ ($0 \le r < L$) are pairwise distinct \emph{and} whose underlying
+primal edges $e(d^{(r)}) = \{d^{(r)}, \alpha(d^{(r)})\}$ ($0 \le r < L$) are pairwise distinct.
+Note that this explicitly permits both dual self-loops ($L = 1$, where a single dart $d^{(0)}$
+of a primal bridge satisfies $f(\alpha(d^{(0)})) = f(d^{(0)}) = f_0$) and parallel-edge digons
+($L = 2$, using two distinct parallel dual edges between $f_0$ and $f_1$), while forbidding a
+backtracking $2$-walk $(d, \alpha(d))$ on a single edge. Because the edges $e(d^{(r)})$ are
+distinct, the indicator $u := \mathbf{1}_{\gamma^*} \in \Z_3^E$ is well-defined on darts by
+$\tilde{u}_{d^{(r)}} := +1$, $\tilde{u}_{\alpha(d^{(r)})} := -1$ ($0 \le r < L$), and $0$ on all
+other darts. At every visited face $f$ of $\gamma^*$ (including $L = 1$ at $f_0$), $C_f$
+contains the unique incoming dart $d_{\mathrm{in}} = d^{(r-1 \bmod L)} \in C_f$ (where
+$\tilde{u}_{d_{\mathrm{in}}} = +1$) and the distinct outgoing dart
+$d_{\mathrm{exit}} = \alpha(d^{(r)}) \in C_f$ (where $\tilde{u}_{d_{\mathrm{exit}}} = -1$, with
+$d_{\mathrm{exit}} \neq d_{\mathrm{in}}$ even when $L = 1$ because $\alpha$ is fixed-point-free),
+so $\sum_{d \in C_f} \tilde{u}_d = (+1) + (-1) = 0$ and $\mathbf{1}_{\gamma^*} \in \Fcirc_{\Z_3}(M)$.
 
 \begin{lemma}[Cycle decomposition of dual $\Z_3$-circulations]\label{lem:peeling}
 For every finite combinatorial map $M$, every circulation $a \in \Fcirc_{\Z_3}(M)$ is a
@@ -503,36 +535,38 @@ $\Z_3$-linear combination of simple directed cycle indicators $\mathbf{1}_{\gamm
 \end{lemma}
 
 \begin{proof}
-We induct on the support size $|\supp(a)| := \#\{e \in E : a_e \neq 0\}$. If $|\supp(a)| = 0$,
-then $a = 0$ is the empty linear combination. Suppose $|\supp(a)| \ge 1$, and choose an edge
-$e_0 \in \supp(a)$. If $e_0$ is a dual self-loop ($f(d_{e_0}) = f(\alpha(d_{e_0}))$), then
-$\gamma^* := (d_{e_0})$ is a simple directed cycle of length $1$, and $a' := a - a_{e_0}\mathbf{1}_{\gamma^*}
-\in \Fcirc_{\Z_3}(M)$ vanishes on $e_0$ with $\supp(a') \subseteq \supp(a) \setminus \{e_0\}$,
-so $|\supp(a')| < |\supp(a)|$.
+We induct on $|\supp(a)| := \#\{e \in E : a_e \neq 0\}$. If $|\supp(a)| = 0$, $a = 0$ is the
+empty sum. Suppose $|\supp(a)| \ge 1$, and let $H \subseteq G^*$ be the subgraph formed by
+$\supp(a)$. If $H$ contains a dual self-loop $e_0 = \{d_{e_0}, \alpha(d_{e_0})\}$
+($f(d_{e_0}) = f(\alpha(d_{e_0}))$), then $\gamma^* := (d_{e_0})$ is a simple directed cycle of
+length $L = 1$, and $a' := a - a_{e_0}\mathbf{1}_{\gamma^*} \in \Fcirc_{\Z_3}(M)$ satisfies
+$\supp(a') \subseteq \supp(a) \setminus \{e_0\}$, so $|\supp(a')| < |\supp(a)|$.
 
-Otherwise, restrict to the subgraph $H \subseteq G^*$ formed by the edges in $\supp(a)$. If
-$H$ contains any dual self-loop, peel it off as above; thus we may assume $H$ has no self-loops.
-At every face $f$ incident to at least one edge of $H$, the conservation law
-$\sum_{d \in C_f} \tilde{a}_d = 0$ in $\Z_3$ forbids $f$ from having degree $1$ in $H$: a single
-incident non-loop edge $e$ would contribute only one nonzero term $\pm a_e \neq 0$ to
-$\sum_{d \in C_f} \tilde{a}_d$. Because $H$ is finite, nonempty, loopless, and has minimum
-degree at least $2$, starting at any vertex $f_0$ of $H$ and walking along edges of $H$ without
-immediately traversing the reverse dart $\alpha(d)$ of the preceding dart $d$ can never get
-stuck; by the pigeonhole principle, the walk repeats a vertex within $|F| + 1$ steps. The
-segment between the first repeated vertex and its second visit is a simple directed cycle
-$\gamma^* = (d^{(0)}, \dots, d^{(L-1)})$ in $H$. Setting $c_0 := \tilde{a}_{d^{(0)}} \in
-\{\pm 1\} \subset \Z_3$, the difference $a' := a - c_0 \mathbf{1}_{\gamma^*} \in \Fcirc_{\Z_3}(M)$
-has $\tilde{a}'_{d^{(0)}} = 0$ and $\supp(a') \subseteq \supp(a) \setminus \{e(d^{(0)})\}$, so
-$|\supp(a')| \le |\supp(a)| - 1$. The induction hypothesis expresses $a'$ as a $\Z_3$-linear
-combination of simple cycle indicators, completing the proof.
+Assume now that $H$ has no self-loops. At every face $f$ incident to $H$, the conservation law
+$\sum_{d \in C_f} \tilde{a}_d = 0$ in $\Z_3$ forbids $f$ from having degree $1$ in $H$ (a single
+incident non-loop edge $e$ would contribute a single nonzero term $\pm a_e \neq 0$). Since $H$
+is finite, nonempty, loopless, and has minimum degree at least $2$, starting at any vertex of
+$H$ and walking along edges of $H$ without immediately traversing the reverse dart $\alpha(d)$
+of the preceding dart $d$ never gets stuck and repeats a vertex within $|F| + 1$ steps. Let
+$\gamma^* = (d^{(0)}, \dots, d^{(L-1)})$ ($L \ge 2$) be the subwalk between the first repeated
+vertex and its second visit. Its visited vertices $f_r = f(\alpha(d^{(r)}))$ are distinct by
+construction, and its underlying edges $e(d^{(r)})$ are also distinct: for $L = 2$, $d^{(1)} \neq
+\alpha(d^{(0)})$ by the non-backtracking rule and $d^{(1)} \neq d^{(0)}$ because $H$ is loopless
+($f_1 \neq f_0$), while for $L \ge 3$ any shared edge $\{d^{(r)}, d^{(s)}\}$ ($0 \le r < s < L$)
+would repeat one of its two endpoint vertices inside $\{f_0, \dots, f_{L-1}\}$. Setting
+$c_0 := \tilde{a}_{d^{(0)}} \in \{\pm 1\} \subset \Z_3$, the difference
+$a' := a - c_0\mathbf{1}_{\gamma^*} \in \Fcirc_{\Z_3}(M)$ vanishes on $e(d^{(0)})$ and satisfies
+$\supp(a') \subseteq \supp(a) \setminus \{e(d^{(0)})\}$, completing the induction.
 \end{proof}
 
 \begin{lemma}[Local face midpoint formula]\label{lem:midpoint}
-Let $\gamma_1^*$ be a simple directed cycle in $G^*$, put $a := \mathbf{1}_{\gamma_1^*}$, and
-let $f \in F$ be a vertex of $\gamma_1^*$, entered via dart $d_p$ ($\tilde{a}_{d_p} = -1$) and
-exited via dart $d_q \neq d_p$ ($\tilde{a}_{d_q} = +1$). Rotate the face cycle $C_f = (d_1, \dots,
-d_k)$ (using Lemma~\ref{lem:cyclic}(1)) so that $d_q = d_k$ ($1 \le p < q = k$). Then for every
-$b \in \Fcirc_{\Z_3}(M)$,
+Let $\gamma_1^* = (d^{(0)}, \dots, d^{(L-1)})$ ($L \ge 1$) be any simple directed cycle in $G^*$
+(including $L = 1$), put $a := \mathbf{1}_{\gamma_1^*}$, and let $f \in F$ be a visited face of
+$\gamma_1^*$ with incoming dart $d_{\mathrm{in}} \in C_f$ ($\tilde{a}_{d_{\mathrm{in}}} = +1$)
+and outgoing dart $d_{\mathrm{exit}} \in C_f$ ($\tilde{a}_{d_{\mathrm{exit}}} = -1$,
+$d_{\mathrm{exit}} \neq d_{\mathrm{in}}$). Rotate $C_f = (d_1, \dots, d_k)$ (using
+Lemma~\ref{lem:cyclic}(1)) so that the incoming dart sits in the last slot $d_k = d_{\mathrm{in}}$
+and $d_p = d_{\mathrm{exit}}$ ($1 \le p < k$). Then for every $b \in \Fcirc_{\Z_3}(M)$,
 \begin{equation}\label{eq:local_tau}
   A_f(\mathbf{1}_{\gamma_1^*}, b) = \sum_{v=1}^k \tau_f(d_v)\,\tilde{b}_{d_v},
   \qquad \text{where }
@@ -545,134 +579,123 @@ $b \in \Fcirc_{\Z_3}(M)$,
 \end{lemma}
 
 \begin{proof}
-Because $\gamma_1^*$ is simple, $d_p$ and $d_k$ are the only darts in $C_f$ where $\tilde{a}$ is
-nonzero, with $\tilde{a}_{d_p} = -1$ and $\tilde{a}_{d_k} = +1$. Put $X_0 := 0$ and
+Because the edges of $\gamma_1^*$ are distinct, $d_p = d_{\mathrm{exit}}$ and
+$d_k = d_{\mathrm{in}}$ are the only darts in $C_f$ where $\tilde{a}$ is nonzero, with
+$\tilde{a}_{d_p} = -1$ and $\tilde{a}_{d_k} = +1$. Put $X_0 := 0$ and
 $X_v := \sum_{u=1}^v \tilde{a}_{d_u}$ for $1 \le v \le k$. Then $X_v = 0$ for $0 \le v < p$,
 $X_v = -1$ for $p \le v < k$, and $X_k = 0$. Since $\sum_{u=1}^k \tilde{a}_{d_u} = X_k = 0$,
-we have $\sum_{u=v+1}^k \tilde{a}_{d_u} = -X_v = -\tilde{a}_{d_v} - X_{v-1}$. Rearranging the
-double sum~\eqref{eq:Af_def} by grouping with $\tilde{b}_{d_v}$ gives
+we have $\sum_{u=v+1}^k \tilde{a}_{d_u} = -X_v$. Grouping~\eqref{eq:Af_def} by $\tilde{b}_{d_v}$
+gives
 \begin{align*}
   A_f(a, b)
   &= 2^{-1}\Biggl(\sum_{v=1}^k \tilde{b}_{d_v} \sum_{u=1}^{v-1} \tilde{a}_{d_u}
                   - \sum_{v=1}^k \tilde{b}_{d_v} \sum_{u=v+1}^k \tilde{a}_{d_u}\Biggr) \\
-  &= 2^{-1} \sum_{v=1}^k \tilde{b}_{d_v}\bigl(X_{v-1} - (-X_v)\bigr)
-   = \sum_{v=1}^k 2^{-1}(X_{v-1} + X_v)\,\tilde{b}_{d_v}.
+  &= \sum_{v=1}^k 2^{-1}(X_{v-1} + X_v)\,\tilde{b}_{d_v}.
 \end{align*}
-Evaluating $\tau_f(d_v) := 2^{-1}(X_{v-1} + X_v)$ in each range gives $2^{-1}(0 + 0) = 0$ for
-$1 \le v < p$, $2^{-1}(0 + (-1)) = -2^{-1}$ at $v = p$, $2^{-1}((-1) + (-1)) = -1$ for
-$p < v < k$, and $2^{-1}((-1) + 0) = -2^{-1}$ at $v = k$, which is~\eqref{eq:local_tau}.
+Evaluating $\tau_f(d_v) := 2^{-1}(X_{v-1} + X_v)$ yields $2^{-1}(0 + 0) = 0$ for $1 \le v < p$,
+$2^{-1}(0 + (-1)) = -2^{-1}$ at $v = p$, $2^{-1}((-1) + (-1)) = -1$ for $p < v < k$, and
+$2^{-1}((-1) + 0) = -2^{-1}$ at $v = k$, proving~\eqref{eq:local_tau}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}(4)]
-By Lemma~\ref{lem:peeling} and the $\Z_3$-bilinearity of $\Atot$, to prove $\Atot(a, b) = 0$ for
-all $(a, b) \in \Fcirc_{\Z_3}(M) \times \Fcirc_{\Z_3}(M)$ on a connected planar map $M$, it
-suffices to show that $\Atot(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) = 0$ in $\Z_3$
-for every pair of simple directed cycles $\gamma_1^*, \gamma_2^*$ in $G^*$.
+By Lemma~\ref{lem:peeling} and $\Z_3$-linearity of $\Atot(\cdot, b)$ in its first slot, to prove
+$\Atot(a, b) = 0$ for all $(a, b) \in \Fcirc_{\Z_3}(M) \times \Fcirc_{\Z_3}(M)$ on a connected
+planar map $M$, it suffices to show that $\Atot(\mathbf{1}_{\gamma_1^*}, b) = 0$ in $\Z_3$ for
+every simple directed cycle $\gamma_1^*$ in $G^*$ (of any length $L \ge 1$, including dual
+self-loops $L = 1$) and every dual circulation $b \in \Fcirc_{\Z_3}(M)$.
 
 On $S^2$, the simple closed directed curve $\gamma_1^*$ separates $S^2 \setminus \gamma_1^* =
-\Omega_{\mathrm{left}} \sqcup \Omega_{\mathrm{right}}$. Define a global edge label
-$s: E^* \to \Z_3$ on all dual edges of $G^*$ by
+\Omega_{\mathrm{left}} \sqcup \Omega_{\mathrm{right}}$. Define a single global edge label
+$s: E \to \Z_3$ by
 \[
-  s(e^*) := \begin{cases}
-    0 & \text{if } e^* \text{ lies in } \Omega_{\mathrm{right}}, \\
-    -1 & \text{if } e^* \text{ lies in } \Omega_{\mathrm{left}}, \\
-    -2^{-1} & \text{if } e^* \text{ is an edge of } \gamma_1^*.
+  s(e) := \begin{cases}
+    0 & \text{if } e^* \setminus \gamma_1^* \subset \Omega_{\mathrm{left}}, \\
+    -1 & \text{if } e^* \setminus \gamma_1^* \subset \Omega_{\mathrm{right}}, \\
+    -2^{-1} & \text{if } e \text{ is an edge of } \gamma_1^*.
   \end{cases}
 \]
-Note that every dual edge $e^* \notin \gamma_1^*$ has open interior disjoint from $\gamma_1^*$
-and hence lies wholly in $\Omega_{\mathrm{left}}$ or wholly in $\Omega_{\mathrm{right}}$.
-
-First, we verify the case where $\gamma_1^* = (d_0)$ is a dual self-loop of length $1$ based at
-a face $f_0$ (corresponding to a primal bridge $e_0$). If $\gamma_2^*$ is $\gamma_1^*$ or its
-reverse ($\mathbf{1}_{\gamma_2^*} = \pm \mathbf{1}_{\gamma_1^*}$), then
-$\Atot(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) = \pm\Atot(\mathbf{1}_{\gamma_1^*},
-\mathbf{1}_{\gamma_1^*}) = 0$ immediately by Lemma~\ref{lem:cyclic}(2); if $\gamma_2^*$ is any
-other simple directed cycle, then $e_0^*$ is a simple closed Jordan loop on $S^2$ enclosing one
-bridge-component of $M$ without sharing $e_0^*$ with $\gamma_2^*$, and because $x_{f_0}$ is a
-cut-point separating $\Omega_{\mathrm{left}}$ from $\Omega_{\mathrm{right}}$ in
-$S^2 \setminus (e_0^* \setminus \{x_{f_0}\})$, $\gamma_2^*$ cannot enter $x_{f_0}$ from one region
-and exit into the other without repeating $x_{f_0}$, so every edge of $\gamma_2^*$ lies on the
-same side of $e_0^*$ and~\eqref{eq:local_tau} gives
-$A_f(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) = s(e_{\mathrm{out}}^*(f)) -
-s(e_{\mathrm{in}}^*(f)) = 0$ at every $f \in \gamma_2^*$.
-
-Now let $\gamma_1^*$ have length at least $2$ and let $\gamma_2^*$ be any simple directed cycle
-in $G^*$ (possibly equal to $\gamma_1^*$, reversed, crossing $\gamma_1^*$, or sharing arbitrarily
-many edges with $\gamma_1^*$). Put $b := \mathbf{1}_{\gamma_2^*}$. For any face $f \notin
-\gamma_2^*$, we have $\tilde{b}_d = 0$ for all $d \in C_f$, so $A_f(\mathbf{1}_{\gamma_1^*},
-\mathbf{1}_{\gamma_2^*}) = 0$. For each face $f$ visited by $\gamma_2^*$, let $e_{\mathrm{in}}^*(f)$
-and $e_{\mathrm{out}}^*(f)$ be the unique incoming and outgoing dual edges of $\gamma_2^*$ at
-$f$, corresponding in $C_f$ to the two nonzero values $\tilde{b}_{d_{\mathrm{in}}} = -1$ and
-$\tilde{b}_{d_{\mathrm{out}}} = +1$:
+Every edge $e \notin \gamma_1^*$ has open dual curve $e^* \setminus \gamma_1^*$ connected and
+disjoint from $\gamma_1^*$, so it lies wholly in $\Omega_{\mathrm{left}}$ or wholly in
+$\Omega_{\mathrm{right}}$ and $s(e)$ is well-defined on all of $E$. We check that
+\begin{equation}\label{eq:Af_region}
+  A_f(\mathbf{1}_{\gamma_1^*}, b) = \sum_{d \in C_f} s\bigl(e(d)\bigr)\,\tilde{b}_d
+  \qquad \forall\, f \in F:
+\end{equation}
 \begin{itemize}
-\item If $f \notin \gamma_1^*$, then $A_f(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) = 0$,
-and simultaneously $x_f$ lies in a single connected component ($\Omega_{\mathrm{left}}$ or
-$\Omega_{\mathrm{right}}$) of $S^2 \setminus \gamma_1^*$, so both $e_{\mathrm{in}}^*(f)$ and
-$e_{\mathrm{out}}^*(f)$ lie in that same region and $s(e_{\mathrm{out}}^*(f)) -
-s(e_{\mathrm{in}}^*(f)) = 0$.
-\item If $f \in \gamma_1^*$, then in the rotated cyclic order $C_f = (d_1, \dots, d_k)$ of
-Lemma~\ref{lem:midpoint}, the darts $d_1, \dots, d_{p-1}$ emanate from $x_f$ into
-$\Omega_{\mathrm{right}}$ (where $\tau_f(d_v) = 0 = s(e^*(d_v))$), the darts $d_{p+1}, \dots,
-d_{k-1}$ emanate into $\Omega_{\mathrm{left}}$ (where $\tau_f(d_v) = -1 = s(e^*(d_v))$), and the
-two darts $d_p, d_k$ belong to $\gamma_1^*$ itself (where $\tau_f(d_v) = -2^{-1} = s(e^*(d_v))$).
-Thus $\tau_f(d) = s(e^*(d))$ holds for \emph{every} dart $d \in C_f$, and
-Lemma~\ref{lem:midpoint} yields
-\[
-  A_f(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*})
-  = \tau_f(d_{\mathrm{out}}) \cdot (+1) + \tau_f(d_{\mathrm{in}}) \cdot (-1)
-  = s\bigl(e_{\mathrm{out}}^*(f)\bigr) - s\bigl(e_{\mathrm{in}}^*(f)\bigr).
-\]
+\item If $f$ is visited by $\gamma_1^*$, then in the rotated clockwise order
+$C_f = (d_1, \dots, d_k)$ of Lemma~\ref{lem:midpoint} ($d_k = d_{\mathrm{in}}$,
+$d_p = d_{\mathrm{exit}}$), the darts $d_1, \dots, d_{p-1}$ enter $\Omega_{\mathrm{left}}$
+($\tau_f(d_v) = 0 = s(e(d_v))$), the darts $d_{p+1}, \dots, d_{k-1}$ enter
+$\Omega_{\mathrm{right}}$ ($\tau_f(d_v) = -1 = s(e(d_v))$), and $d_p, d_k$ belong to
+$\gamma_1^*$ ($\tau_f(d_v) = -2^{-1} = s(e(d_v))$); thus~\eqref{eq:local_tau} gives~\eqref{eq:Af_region}.
+\item If $f$ is not visited by $\gamma_1^*$, then $\mathbf{1}_{\gamma_1^*}$ vanishes on $C_f$ so
+$A_f(\mathbf{1}_{\gamma_1^*}, b) = 0$. Simultaneously, $x_f \in S^2 \setminus \gamma_1^*$ lies
+in a single region ($\Omega_{\mathrm{left}}$ with $s_f := 0$, or $\Omega_{\mathrm{right}}$ with
+$s_f := -1$), so every incident edge of $C_f$ has $s(e(d)) = s_f$, and $b \in \Fcirc_{\Z_3}(M)$
+gives $\sum_{d \in C_f} s(e(d))\,\tilde{b}_d = s_f \sum_{d \in C_f} \tilde{b}_d = 0$, again
+matching~\eqref{eq:Af_region}.
 \end{itemize}
-In both cases, $A_f(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) =
-s(e_{\mathrm{out}}^*(f)) - s(e_{\mathrm{in}}^*(f))$ at every vertex $f$ of $\gamma_2^*$. Writing
-$\gamma_2^*$ as the cyclic sequence of vertices $f^{(0)}, f^{(1)}, \dots, f^{(M-1)}$ where
-$e_{\mathrm{out}}^*(f^{(r)}) = e_{\mathrm{in}}^*(f^{(r+1 \bmod M)})$, the global Shoelace sum
-telescopes around $\gamma_2^*$:
+Summing~\eqref{eq:Af_region} over \emph{all} faces $f \in F$ (visited and unvisited) partitions
+$D = \bigsqcup_{f \in F} C_f$ into edge pairs $e = \{d_e, \alpha(d_e)\}$, where
+$\tilde{b}_{\alpha(d_e)} = -\tilde{b}_{d_e}$:
 \[
-  \Atot(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*})
-  = \sum_{r=0}^{M-1} \Bigl(s\bigl(e_{\mathrm{out}}^*(f^{(r)})\bigr)
-                         - s\bigl(e_{\mathrm{in}}^*(f^{(r)})\bigr)\Bigr)
+  \Atot(\mathbf{1}_{\gamma_1^*}, b)
+  = \sum_{f \in F} \sum_{d \in C_f} s\bigl(e(d)\bigr)\,\tilde{b}_d
+  = \sum_{e = \{d_e, \alpha(d_e)\} \in E} s(e)\bigl(\tilde{b}_{d_e} + \tilde{b}_{\alpha(d_e)}\bigr)
   = 0 \in \Z_3.
 \]
-Therefore $\Atot(a, b) = 0$ for all $(a, b) \in \Fcirc_{\Z_3}(M) \times \Fcirc_{\Z_3}(M)$.
-Substituting $\Atot \equiv 0$, $N = 3$, and $c = 1$ into~\eqref{eq:weyl_expect} gives
-$1 = 3^{(V - E + F) - 2}$, and taking base-$3$ logarithms yields $V - E + F = 2$.
+(Note that when $b = \mathbf{1}_{\gamma_2^*}$ for a second simple cycle $\gamma_2^*$,~\eqref{eq:Af_region}
+evaluates at each visited face $f \in \gamma_2^*$ to $s(e_{\mathrm{in}}(f)) -
+s(e_{\mathrm{out}}(f))$, telescoping around $\gamma_2^*$.) Hence $\Atot \equiv 0$ on
+$\Fcirc_{\Z_3}(M) \times \Fcirc_{\Z_3}(M)$. Setting $N = 3$ and $c = 1$ in~\eqref{eq:weyl_expect}
+gives $1 = 3^{(V - E + F) - 2}$, and therefore $V - E + F = 2$.
 \end{proof}
 
 \section{Worked examples and sharpness counterexamples}\label{sec:examples}
 
 We illustrate how the midpoint label $-2^{-1}$ resolves shared-edge overlaps on planar
-polyhedra, and then record explicit counterexamples showing that every hypothesis leading to
-$V - E + F = 2$ in Theorem~\ref{thm:main} is sharp.
+polyhedra using an explicit dart representation, and then record sharpness counterexamples.
 
-\begin{example}[Shared-edge cancellation on the tetrahedron $K_4$]\label{ex:tetra}
-Consider the planar tetrahedron $K_4$ ($V = 4$, $E = 6$, $F = 4$, self-dual $G^* \cong K_4$),
-with dual vertices $F = \{f_0, f_1, f_2, f_3\}$ where $f_0$ is the outer face and $f_1, f_2, f_3$
-are the three bounded triangular faces arranged counterclockwise around the central vertex. Let
-$\gamma_1^*$ be the directed dual $3$-cycle $f_1 \to f_2 \to f_3 \to f_1$ (bounding the central
-vertex on its left, $\Omega_{\mathrm{left}}$, and $f_0$ on its right, $\Omega_{\mathrm{right}}$),
-and let $\gamma_2^*$ be the directed dual $3$-cycle $f_1 \to f_2 \to f_0 \to f_1$, which
-\emph{shares the edge $e_{12}^* = (f_1 \to f_2)$ with $\gamma_1^*$}! Here:
+\begin{example}[Explicit signed shared-edge check on the tetrahedron $K_4$]\label{ex:tetra}
+Embed $K_4$ ($V = 4$, $E = 6$, $F = 4$) in $\R^2 \subset S^2$ with central vertex $v_0 = (0,0)$
+and outer triangle $v_1 = (1,0)$, $v_2 = (-\frac12, \frac{\sqrt3}{2})$,
+$v_3 = (-\frac12, -\frac{\sqrt3}{2})$, edges $e_0=(v_0,v_1)$, $e_1=(v_0,v_2)$, $e_2=(v_0,v_3)$,
+$e_3=(v_1,v_2)$, $e_4=(v_2,v_3)$, $e_5=(v_3,v_1)$, reference darts $d_{e_m} = 2m$ paired with
+$\alpha(2m) = 2m+1$ ($0 \le m \le 5$), and counterclockwise vertex cycles
+$\sigma = (0\,2\,4)(1\,11\,6)(3\,7\,8)(5\,9\,10)$. Then $\varphi = \sigma\alpha$ has the four
+explicit clockwise face cycles
+\[
+  C_{f_0} = (0, 11, 5), \quad
+  C_{f_1} = (1, 2, 7), \quad
+  C_{f_2} = (3, 4, 9), \quad
+  C_{f_3} = (6, 8, 10),
+\]
+where $f_0, f_1, f_2$ are the three bounded triangles around $v_0$ and $f_3$ is the outer face.
+Take the counterclockwise dual $3$-cycle $\gamma_1^* = (1, 3, 5)$ ($f_0 \to f_1 \to f_2 \to f_0$,
+so $e_0, e_1, e_2 \in \gamma_1^*$ carry $s = -2^{-1} \equiv 1 \pmod 3$, while $f_3$ and
+$e_3, e_4, e_5$ lie in $\Omega_{\mathrm{right}}$ with $s = -1 \equiv 2 \pmod 3$) and the second
+dual $3$-cycle $\gamma_2^* = (1, 6, 11)$ ($f_0 \to f_1 \to f_3 \to f_0$), which \emph{shares
+dart $1$ (edge $e_0$) with $\gamma_1^*$}. With $a = \mathbf{1}_{\gamma_1^*}$ and
+$b = \mathbf{1}_{\gamma_2^*}$ in $\Z_3$:
 \begin{itemize}
-\item at $f_1$, $\gamma_2^*$ enters from $f_0$ via $e_{01}^* \subset \Omega_{\mathrm{right}}$
-($s = 0$) and exits along the shared edge $e_{12}^* \in \gamma_1^*$ ($s = -2^{-1}$), so the
-individual face Shoelace term is \emph{nonzero}:
-$A_{f_1}(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) = -2^{-1} - 0 = -2^{-1} = +1 \in \Z_3$;
-\item at $f_2$, $\gamma_2^*$ enters along the shared edge $e_{12}^* \in \gamma_1^*$ ($s = -2^{-1}$)
-and exits to $f_0$ via $e_{20}^* \subset \Omega_{\mathrm{right}}$ ($s = 0$), giving the opposite
-nonzero midpoint jump $A_{f_2}(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) = 0 - (-2^{-1})
-= +2^{-1} = -1 \in \Z_3$;
-\item at $f_0 \notin \gamma_1^*$ and $f_3 \notin \gamma_2^*$, $A_{f_0} = A_{f_3} = 0$.
+\item on $C_{f_0} = (0, 11, 5)$, $\tilde{a} = (2, 0, 1)$ and $\tilde{b} = (2, 1, 0)$, so
+$A_{f_0}(a, b) = 2\bigl((2\cdot 1 - 2\cdot 0) + (2\cdot 0 - 2\cdot 1) + (0 - 1)\bigr) \equiv 1
+= s(e_5) - s(e_0) = 2 - 1 \pmod 3$;
+\item on $C_{f_1} = (1, 2, 7)$, $\tilde{a} = (1, 2, 0)$ and $\tilde{b} = (1, 0, 2)$, so
+$A_{f_1}(a, b) = 2\bigl((0 - 2) + (2 - 0) + (4 - 0)\bigr) \equiv 2
+= s(e_0) - s(e_3) = 1 - 2 \pmod 3$;
+\item on $C_{f_2} = (3, 4, 9)$, $\tilde{b} = (0, 0, 0)$ gives $A_{f_2}(a, b) = 0$; and on
+$C_{f_3} = (6, 8, 10)$, $\tilde{a} = (0, 0, 0)$ gives $A_{f_3}(a, b) = 0
+= s(e_3) - s(e_5) = 2 - 2 \pmod 3$.
 \end{itemize}
-Summing gives $\Atot(\mathbf{1}_{\gamma_1^*}, \mathbf{1}_{\gamma_2^*}) = (-2^{-1}) + (+2^{-1})
-+ 0 + 0 = 0$. Without the exact half-weight $2^{-1}$ in~\eqref{eq:Af_def} (hence the requirement
-that $N$ be odd), shared edges between $\gamma_1^*$ and $\gamma_2^*$ would fail to telescope.
+Summing yields $\Atot(a, b) = 1 + 2 + 0 + 0 \equiv 0 \pmod 3$, illustrating both~\eqref{eq:Af_region}
+and the necessity of the half-weight $2^{-1}$ (hence odd $N$) along the shared edge $e_0$.
 \end{example}
 
 \begin{proposition}[Sharpness counterexamples]\label{prop:sharp}
 Each structural ingredient in Theorem~\ref{thm:main} is necessary:
 \begin{enumerate}
-\item \emph{Non-commutativity.} Replacing $W(a_e, b_e)$ ($X Z = \omega_N Z X$) by commuting
+\item \emph{Non-commutativity.} Replacing $W(a_e, b_e)$ ($Z X = \omega_N X Z$) by commuting
 diagonal matrices $D(a_e) \otimes D(b_e)$ on $\C^N \otimes \C^N$ makes the holonomy phase
 equal $1$ on \emph{every} map regardless of genus; in the dart contraction, $N^V$ drops to
 $N^{2c}$, leaving $1$ after normalization so that $V$ disappears completely.
@@ -709,18 +732,36 @@ and $(3, 4): -a_1 b_2 + b_1 a_2$, whose sum is $-2(a_1 b_2 - b_1 a_2)$ and hence
 multiplying by $2^{-1}$, equals $-(a_1 b_2 - b_1 a_2)$ in $\Z_N$.
 \end{proof}
 
-\begin{remark}[Code and verification archive]\label{rem:anc}
-All proofs in this paper are self-contained pen-and-paper arguments. As an independent check,
-the standalone Python~3 script \texttt{anc/verify.py} (standard library only) verifies
-Lemma~\ref{lem:cyclic}, the Weyl identities of Lemma~\ref{lem:weyl}, the expectation
-formula~\eqref{eq:weyl_expect} for prime and composite odd moduli $N \in \{3, 5, 9\}$ across
-planar maps (including bridges, loops, dumbbells, $K_4$, the cube, and the octahedron),
-disconnected maps ($c = 2$), and higher-genus maps ($g = 1, 2$), as well as pairwise midpoint
-telescoping across $3{,}565$ pairs of simple dual cycles. The source, verification script, and
-output log are archived at
-\href{https://doi.org/10.5281/zenodo.24907598}{doi:10.5281/\allowbreak zenodo.\allowbreak 24907598}
+\subsection*{Code and verification archive}\label{rem:anc}
+The operator-trace identity, genus parity, and planar Euler theorem (Theorem~\ref{thm:main}) and
+sharpness counterexamples (Proposition~\ref{prop:sharp}) rest on the analytic proofs in
+Sections~\ref{sec:defs}--\ref{sec:examples}. Table~\ref{tab:verification} maps each check in the
+standalone Python~3 script \texttt{anc/verify.py} (standard library only, using explicit
+\texttt{RuntimeError} checks) to its symbolic polynomial-ring, finite-matrix, or finite-map
+scope. Offline container replay runs via
+\begin{center}
+\small\texttt{docker run --rm --network=none --cap-drop=ALL --read-only -v "\$PWD":/workspace:ro -w /workspace python:3.12.7-slim python3 -B anc/verify.py}
+\end{center}
+and the source, verification script, and output log are archived at
+\href{https://doi.org/10.5281/zenodo.24959306}{doi:10.5281/\allowbreak zenodo.\allowbreak 24959306}
 and \url{https://github.com/tommac/weyl-heisenberg-euler}.
-\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Claim-to-verification inventory separating analytic proofs from symbolic polynomial-ring and finite-map checks in \texttt{anc/verify.py}.}\label{tab:verification}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{2.7cm}}
+\toprule
+Manuscript component & Evidence in \texttt{anc/verify.py} & Scope \\
+\midrule
+Lemma~\ref{lem:cyclic} \& Prop.~\ref{prop:sharp}(3) & Symbolic $\mathbb{Q}$-ring cyclic invariance ($3\le k\le 7$) + torus determinant & Proof + exact $\mathbb{Q}$-ring \\
+Lemma~\ref{lem:weyl} ($W(p,q)$ algebra) & $Z X = \omega_N X Z$, $W(p,q)=\omega_N^{-2^{-1}pq}Z^q X^p$ (incl.\ $|0\rangle$ at $p=q=1$), trace \& completeness ($N\in\{3,5,9\}$) & Proof + finite $U(N)$ \\
+Theorem~\ref{thm:main}(2)--(3) (expectation) & Exhaustive $\Fcirc_{\Z_N}(M)^2$ sums across $g\in\{0,1,2\}$, $c\in\{1,2\}$, $N\in\{3,5,9\}$ & Proof + finite maps \\
+Lemma~\ref{lem:midpoint} \&~\eqref{eq:Af_region} & Local face equality $A_f(\mathbf{1}_{\gamma_1^*},b)=\sum_{C_f} s(e)\tilde{b}_d$ on $23{,}691$ faces ($3{,}565$ pairs, incl.\ bridge loop) & Proof + finite maps \\
+Example~\ref{ex:tetra} ($K_4$ shared edge) & Explicit dart cycles on $K_4$: $(A_{f_0},A_{f_1},A_{f_2},A_{f_3})=(1,2,0,0)\in\Z_3^4$ & Exact finite check \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{thebibliography}{99}
 
