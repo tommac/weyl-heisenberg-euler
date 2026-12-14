@@ -1,7 +1,7 @@
 $ python3 anc/verify.py
-Runtime: Python 3.14.6 (macOS-26.7.3-arm64-arm-64bit-Mach-O)
+Environment: Python 3.14.6 on macOS-26.7.3-arm64-arm-64bit-Mach-O
 [PASS] 1. Symbolic Q-ring cyclic invariance (3 <= k <= 7) and torus determinant verified.
 [PASS] 2. Z X = omega X Z, W(p,q) = omega^(-pq/2) Z^q X^p (incl. |0> at p=q=1), and completeness verified (max_err=5.62e-15).
-[PASS] 3. Character expectation N^((V-E+F)-2c) verified across g = 0, 1, 2 and disconnected maps.
-[PASS] 4. Local region-label identity A_f(1_gamma, b) = sum s(e) b_d verified across 23691 face evaluations (3565 cycle pairs, incl. self-loop bridge & K4=[1,2,0,0]).
+[PASS] 3. Exhaustive circulation expectation (tol=1e-10) verified on 16 map-modulus runs: SingleLoop(g=0)@N=3, BridgeK2(g=0)@N=3, TwoLoops(c=2)@N=3, TorusBouquet(g=1)@N=3, SingleLoop(g=0)@N=5, BridgeK2(g=0)@N=5, TwoLoops(c=2)@N=5, TorusBouquet(g=1)@N=5, SingleLoop(g=0)@N=9, BridgeK2(g=0)@N=9, TwoLoops(c=2)@N=9, TorusBouquet(g=1)@N=9, Dumbbell(g=0)@N=3, PlanarK4(g=0)@N=3, TwistedK4Torus(g=1)@N=3, Genus2Bouquet(g=2)@N=3.
+[PASS] 4. Disjoint region-label consistency (N=3, cycle_cap=40) verified across 23691 face evaluations (3565 cycle pairs; Dumbbell:169p/507f, K4:196p/784f, Cube:1600p/9600f, Octahedron:1600p/12800f; K4=[1,2,0,0]).
 ALL CHECKS PASSED.

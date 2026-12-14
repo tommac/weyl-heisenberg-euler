@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """Standalone verification suite for:
 Weyl-Heisenberg clock-and-shift holonomy, modular Shoelace forms, and a non-homological
-proof of Euler's polyhedron formula.
+proof of Euler's polyhedron formula (v3.0.0).
 
 Uses only the Python 3 standard library (cmath, fractions, math, platform, sys) with
 explicit RuntimeError guards (never stripped under python3 -O) so that offline container
 replay runs deterministically with zero external dependencies.
 """
+from __future__ import annotations
+
 import cmath
 from fractions import Fraction
 import math
 import platform
 import sys
+from typing import Dict, Tuple
 
-Poly = dict[tuple[int, ...], Fraction]
+Poly = Dict[Tuple[int, ...], Fraction]
 
 
 def require(cond: bool, msg: str) -> None:
@@ -468,7 +471,7 @@ def verify_explicit_k4_example() -> None:
 
 
 def main() -> None:
-    print(f"Runtime: Python {sys.version.split()[0]} ({platform.platform()})")
+    print(f"Environment: Python {sys.version.split()[0]} on {platform.platform()}")
     verify_symbolic_shoelace_and_torus()
     verify_weyl_operators_and_factorization()
 
@@ -480,21 +483,25 @@ def main() -> None:
     edges_dumbbell = [(0, 1), (1, 2), (2, 0), (0, 3), (3, 4), (4, 5), (5, 3)]
     sig_db, alp_db = map_from_planar_coords(coords_dumbbell, edges_dumbbell)
 
+    tested_combos = []
     for n_mod in (3, 5, 9):
-        verify_expectation("Single loop (g=0)", [1, 0], [1, 0], n_mod)
-        verify_expectation("Bridge K2 (g=0)", [0, 1], [1, 0], n_mod)
-        verify_expectation("Disconnected 2 loops (c=2)", [1, 0, 3, 2], [1, 0, 3, 2], n_mod)
-        verify_expectation("Torus bouquet (g=1)", [1, 2, 3, 0], [2, 3, 0, 1], n_mod)
-    verify_expectation("Dumbbell bridge+cycles (g=0)", sig_db, alp_db, 3)
-    verify_expectation("Planar K4 (g=0)", sig_k4, alp_k4, 3)
-    verify_expectation(
-        "Twisted K4 torus (g=1)",
-        [1, 2, 0, 4, 5, 3, 7, 8, 6, 10, 11, 9],
-        [3, 6, 9, 0, 8, 10, 1, 11, 4, 2, 5, 7],
-        3,
-    )
-    verify_expectation("Genus-2 bouquet (g=2)", [1, 2, 3, 4, 5, 6, 7, 0], [2, 3, 0, 1, 6, 7, 4, 5], 3)
-    print("[PASS] 3. Character expectation N^((V-E+F)-2c) verified across g = 0, 1, 2 and disconnected maps.")
+        for m_name, m_sig, m_alp in (
+            ("SingleLoop(g=0)", [1, 0], [1, 0]),
+            ("BridgeK2(g=0)", [0, 1], [1, 0]),
+            ("TwoLoops(c=2)", [1, 0, 3, 2], [1, 0, 3, 2]),
+            ("TorusBouquet(g=1)", [1, 2, 3, 0], [2, 3, 0, 1]),
+        ):
+            verify_expectation(m_name, m_sig, m_alp, n_mod)
+            tested_combos.append(f"{m_name}@N={n_mod}")
+    for m_name, m_sig, m_alp in (
+        ("Dumbbell(g=0)", sig_db, alp_db),
+        ("PlanarK4(g=0)", sig_k4, alp_k4),
+        ("TwistedK4Torus(g=1)", [1, 2, 0, 4, 5, 3, 7, 8, 6, 10, 11, 9], [3, 6, 9, 0, 8, 10, 1, 11, 4, 2, 5, 7]),
+        ("Genus2Bouquet(g=2)", [1, 2, 3, 4, 5, 6, 7, 0], [2, 3, 0, 1, 6, 7, 4, 5]),
+    ):
+        verify_expectation(m_name, m_sig, m_alp, 3)
+        tested_combos.append(f"{m_name}@N=3")
+    print(f"[PASS] 3. Exhaustive circulation expectation (tol=1e-10) verified on {len(tested_combos)} map-modulus runs: {', '.join(tested_combos)}.")
 
     coords_cube = [
         (-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0),
@@ -512,14 +519,21 @@ def main() -> None:
     ]
     total_pairs = 0
     total_faces = 0
-    for c_pts, e_lst in ((coords_dumbbell, edges_dumbbell), (coords_k4, edges_k4), (coords_cube, edges_cube), (coords_oct, edges_oct)):
-        pc, fc = check_local_region_labels_and_telescoping(c_pts, e_lst, n_mod=3)
+    per_map = []
+    for m_lbl, c_pts, e_lst in (
+        ("Dumbbell", coords_dumbbell, edges_dumbbell),
+        ("K4", coords_k4, edges_k4),
+        ("Cube", coords_cube, edges_cube),
+        ("Octahedron", coords_oct, edges_oct),
+    ):
+        pc, fc = check_local_region_labels_and_telescoping(c_pts, e_lst, n_mod=3, max_cycles=40)
         total_pairs += pc
         total_faces += fc
+        per_map.append(f"{m_lbl}:{pc}p/{fc}f")
     verify_explicit_k4_example()
     print(
-        f"[PASS] 4. Local region-label identity A_f(1_gamma, b) = sum s(e) b_d verified across {total_faces} "
-        f"face evaluations ({total_pairs} cycle pairs, incl. self-loop bridge & K4=[1,2,0,0])."
+        f"[PASS] 4. Disjoint region-label consistency (N=3, cycle_cap=40) verified across {total_faces} "
+        f"face evaluations ({total_pairs} cycle pairs; {', '.join(per_map)}; K4=[1,2,0,0])."
     )
     print("ALL CHECKS PASSED.")
 
